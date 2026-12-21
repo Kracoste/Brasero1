@@ -44,6 +44,18 @@ const CATEGORY_LABELS: Record<string, string> = {
 
 // ── Organisation ───────────────────────────────────────────────────────────
 
+/** « 06 85 64 33 40 » → « +33 6 85 64 33 40 » (format international recommandé par Google). */
+function toInternationalPhone(phone: string | undefined): string | undefined {
+  if (!phone) return phone;
+  const trimmed = phone.trim();
+  if (trimmed.startsWith("+")) return trimmed;
+  const digits = trimmed.replace(/\D/g, "");
+  if (digits.length === 10 && digits.startsWith("0")) {
+    return `+33 ${digits.slice(1, 2)} ${digits.slice(2).replace(/(\d{2})(?=\d)/g, "$1 ")}`;
+  }
+  return trimmed;
+}
+
 export function generateOrganizationSchema(settings: SiteSettings) {
   return {
     "@context": "https://schema.org",
@@ -52,7 +64,7 @@ export function generateOrganizationSchema(settings: SiteSettings) {
     name: settings.storeName,
     url: BASE_URL,
     email: settings.storeEmail,
-    telephone: settings.storePhone,
+    telephone: toInternationalPhone(settings.storePhone),
     logo: `${BASE_URL}/logo/Logo1.webp`,
     address: {
       "@type": "PostalAddress",
@@ -179,7 +191,7 @@ export function generateStoreSchema(settings: SiteSettings) {
       "Boutique en ligne de braseros artisanaux manufacturés en France. Braseros en acier corten, fendeurs à bûches et accessoires.",
     url: BASE_URL,
     image: `${BASE_URL}/logo/Logo1.webp`,
-    telephone: settings.storePhone,
+    telephone: toInternationalPhone(settings.storePhone),
     email: settings.storeEmail,
     address: {
       "@type": "PostalAddress",
@@ -195,7 +207,7 @@ export function generateStoreSchema(settings: SiteSettings) {
     },
     priceRange: "€€",
     currenciesAccepted: "EUR",
-    paymentAccepted: "Carte bancaire, Visa, Mastercard, Virement bancaire",
+    paymentAccepted: "Carte bancaire, Visa, Mastercard, Apple Pay, Google Pay, Klarna",
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",

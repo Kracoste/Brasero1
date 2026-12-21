@@ -59,10 +59,10 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: settings.storeName,
       images: [
         {
-          url: "https://www.atelier-lbf.fr/Produits/og-brasero.webp",
+          url: "https://www.atelier-lbf.fr/og/accueil.jpg",
           width: 1200,
           height: 630,
-          alt: settings.storeName,
+          alt: `${settings.storeName} — brasero plancha artisanal fabriqué en France`,
         },
       ],
       locale: "fr_FR",
@@ -73,7 +73,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: `${settings.storeName} — Braseros artisanaux Made in France`,
       description: `Braseros artisanaux en acier corten, fendeurs à bûches et accessoires. Fabriqués à la main à ${settings.atelier.city}. Livraison France.`,
       images: [
-        "https://www.atelier-lbf.fr/Produits/og-brasero.webp",
+        "https://www.atelier-lbf.fr/og/accueil.jpg",
       ],
     },
     manifest: "/manifest.json",
@@ -94,8 +94,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <head>
         <link rel="preconnect" href="https://kxztmjqxsskvbqcohtgj.supabase.co" />
         <link rel="dns-prefetch" href="https://kxztmjqxsskvbqcohtgj.supabase.co" />
-        <link rel="preload" href="/Braserobanner.webp" as="image" type="image/webp" fetchPriority="high" />
-        <link rel="preload" href="/acceuil/video_brasero_poster.webp" as="image" type="image/webp" />
         {/* Google Tag Manager - deferred to not block main thread */}
         <Script id="gtm-head" strategy="lazyOnload">{`
           (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':

@@ -17,16 +17,11 @@ export default function robots(): MetadataRoute.Robots {
           '/favoris',
           '/mon-compte/',
           '/commande/',
-          '/_next/static/',
           '/secrets/',
         ],
       },
       {
         userAgent: 'GPTBot',
-        disallow: '/',
-      },
-      {
-        userAgent: 'ChatGPT-User',
         disallow: '/',
       },
       {
