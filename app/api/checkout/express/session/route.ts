@@ -9,13 +9,18 @@ type SessionBody = {
   productSlug: string;
   variantLabel?: string;
   quantity?: number;
-  paymentMethod: 'klarna';
+  paymentMethod: 'klarna' | 'wallet';
 };
 
 const SHIPPING_COST_CENTS = 8000;
 
 /**
- * Crée une Session Stripe Checkout pour Klarna (redirection vers la page Klarna).
+ * Crée une Session Stripe Checkout pour un achat express depuis la fiche produit :
+ * - 'klarna' : paiement en plusieurs fois Klarna
+ * - 'wallet' : carte / Apple Pay / Google Pay (proposés par Stripe Checkout selon l'appareil)
+ *
+ * Passer par Checkout garantit que le webhook (checkout.session.completed) crée la commande,
+ * collecte l'adresse de livraison et envoie les emails.
  */
 export async function POST(request: NextRequest) {
   try {
@@ -41,7 +46,7 @@ export async function POST(request: NextRequest) {
     if (!productSlug || typeof productSlug !== 'string') {
       return NextResponse.json({ error: 'Produit invalide' }, { status: 400 });
     }
-    if (paymentMethod !== 'klarna') {
+    if (paymentMethod !== 'klarna' && paymentMethod !== 'wallet') {
       return NextResponse.json({ error: 'Méthode invalide' }, { status: 400 });
     }
 
@@ -86,7 +91,8 @@ export async function POST(request: NextRequest) {
       : null;
 
     const session = await stripe.checkout.sessions.create({
-      payment_method_types: ['klarna'],
+      // 'card' inclut Apple Pay / Google Pay sur la page Stripe Checkout
+      payment_method_types: paymentMethod === 'klarna' ? ['klarna'] : ['card'],
       mode: 'payment',
       line_items: [
         {

@@ -1,13 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { loadStripe, type Stripe as StripeJs } from '@stripe/stripe-js';
-import {
-  Elements,
-  ExpressCheckoutElement,
-  useStripe,
-  useElements,
-} from '@stripe/react-stripe-js';
 import type { Product } from '@/lib/schema';
 
 type ExpressPaymentProps = {
@@ -17,68 +10,42 @@ type ExpressPaymentProps = {
   disabled?: boolean;
 };
 
-const stripePromise: Promise<StripeJs | null> | null = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
-  ? loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY)
-  : null;
+type Wallet = 'apple' | 'google' | null;
+type ExpressMethod = 'wallet' | 'klarna';
 
 /**
- * Détecte si l'appareil est un téléphone (iOS ou Android).
- * On veut afficher les boutons natifs Apple Pay / Google Pay uniquement sur mobile.
+ * Détecte le wallet natif probable de l'appareil (iOS → Apple Pay, Android → Google Pay).
+ * Sur desktop on n'affiche pas de bouton wallet.
  */
-function useIsMobile() {
-  const [isMobile, setIsMobile] = useState(false);
+function useWallet(): Wallet {
+  const [wallet, setWallet] = useState<Wallet>(null);
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const ua = navigator.userAgent || '';
-    const mobile = /iPhone|iPad|iPod|Android/i.test(ua);
-    setIsMobile(mobile);
+    if (/iPhone|iPad|iPod/i.test(ua)) setWallet('apple');
+    else if (/Android/i.test(ua)) setWallet('google');
   }, []);
-  return isMobile;
+  return wallet;
 }
 
+/**
+ * Achat express depuis la fiche produit.
+ *
+ * Les deux boutons redirigent vers une session Stripe Checkout (Apple Pay / Google Pay
+ * y sont proposés en premier sur mobile). Aucun paiement n'est préparé tant que le
+ * client n'a pas cliqué, et la commande est créée par le webhook checkout.session.completed.
+ */
 export function ExpressPayment({ product, variantLabel, quantity = 1, disabled = false }: ExpressPaymentProps) {
-  const isMobile = useIsMobile();
-  const [clientSecret, setClientSecret] = useState<string | null>(null);
+  const wallet = useWallet();
+  const [loading, setLoading] = useState<ExpressMethod | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [klarnaLoading, setKlarnaLoading] = useState(false);
 
-  // Wallets natifs (Apple Pay / Google Pay) : seulement sur mobile
-  const showWallets = isMobile && !product.onDemand && !!stripePromise;
-  // Klarna : visible partout (mobile + desktop) sauf produit sur demande
-  const showKlarna = !product.onDemand;
+  const available = !product.onDemand;
+  if (!available) return null;
 
-  useEffect(() => {
-    if (!showWallets) return;
-    let cancelled = false;
-
-    fetch('/api/checkout/express', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        productSlug: product.slug,
-        variantLabel,
-        quantity,
-      }),
-    })
-      .then(async (res) => {
-        if (!res.ok) throw new Error((await res.json()).error || 'Erreur');
-        return res.json();
-      })
-      .then((data) => {
-        if (!cancelled) setClientSecret(data.clientSecret);
-      })
-      .catch((e) => {
-        if (!cancelled) setError(e.message);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [showWallets, product.slug, variantLabel, quantity]);
-
-  const handleKlarnaCheckout = async () => {
-    if (disabled || klarnaLoading) return;
-    setKlarnaLoading(true);
+  const startCheckout = async (paymentMethod: ExpressMethod) => {
+    if (disabled || loading) return;
+    setLoading(paymentMethod);
     setError(null);
     try {
       const res = await fetch('/api/checkout/express/session', {
@@ -88,7 +55,7 @@ export function ExpressPayment({ product, variantLabel, quantity = 1, disabled =
           productSlug: product.slug,
           variantLabel,
           quantity,
-          paymentMethod: 'klarna',
+          paymentMethod,
         }),
       });
       if (!res.ok) {
@@ -100,14 +67,9 @@ export function ExpressPayment({ product, variantLabel, quantity = 1, disabled =
       window.location.href = url;
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Erreur lors du paiement');
-      setKlarnaLoading(false);
+      setLoading(null);
     }
   };
-
-  // Si rien à afficher (desktop sans Klarna), on ne rend rien
-  if (!showWallets && !showKlarna) {
-    return null;
-  }
 
   return (
     <div className="space-y-3 pt-1">
@@ -117,118 +79,47 @@ export function ExpressPayment({ product, variantLabel, quantity = 1, disabled =
         <span className="h-px flex-1 bg-slate-200" />
       </div>
 
-      {/* Wallets natifs (Apple Pay / Google Pay) — mobile uniquement */}
-      {showWallets && clientSecret && (
-        <Elements
-          stripe={stripePromise}
-          options={{
-            clientSecret,
-            appearance: { theme: 'stripe' },
-            locale: 'fr',
-          }}
-        >
-          <ExpressCheckoutInner
-            product={product}
-            variantLabel={variantLabel}
-            quantity={quantity}
-            disabled={disabled}
-          />
-        </Elements>
-      )}
-
-      {/* Bouton Klarna — toujours visible (mobile + desktop) */}
-      {showKlarna && (
+      {/* Apple Pay / Google Pay — mobile uniquement, via Stripe Checkout */}
+      {wallet && (
         <button
           type="button"
-          onClick={handleKlarnaCheckout}
-          disabled={disabled || klarnaLoading}
-          className="w-full flex items-center justify-center gap-2 px-8 py-3 text-xs sm:text-sm font-medium tracking-[0.15em] uppercase transition border border-slate-300 bg-white text-slate-700 hover:border-slate-900 hover:text-slate-900 disabled:opacity-50 disabled:cursor-not-allowed"
+          onClick={() => startCheckout('wallet')}
+          disabled={disabled || loading !== null}
+          className="w-full flex items-center justify-center gap-2 px-8 py-3 text-sm font-medium transition bg-black text-white hover:bg-slate-800 disabled:opacity-50 disabled:cursor-not-allowed"
           style={{ minHeight: '48px' }}
         >
-          {klarnaLoading ? (
-            'Redirection…'
-          ) : (
-            <>
-              Payer en plusieurs fois
-              <span className="text-[10px] tracking-normal text-slate-500 normal-case ml-1">avec Klarna</span>
-            </>
-          )}
+          {loading === 'wallet'
+            ? 'Redirection…'
+            : wallet === 'apple'
+              ? 'Payer avec Apple Pay'
+              : 'Payer avec Google Pay'}
         </button>
       )}
 
-      {error && (
-        <p className="text-xs text-red-600 text-center">{error}</p>
-      )}
-    </div>
-  );
-}
+      {/* Klarna — mobile + desktop */}
+      <button
+        type="button"
+        onClick={() => startCheckout('klarna')}
+        disabled={disabled || loading !== null}
+        className="w-full flex items-center justify-center gap-2 px-8 py-3 text-xs sm:text-sm font-medium tracking-[0.15em] uppercase transition border border-slate-300 bg-white text-slate-700 hover:border-slate-900 hover:text-slate-900 disabled:opacity-50 disabled:cursor-not-allowed"
+        style={{ minHeight: '48px' }}
+      >
+        {loading === 'klarna' ? (
+          'Redirection…'
+        ) : (
+          <>
+            Payer en plusieurs fois
+            <span className="text-[10px] tracking-normal text-slate-500 normal-case ml-1">avec Klarna</span>
+          </>
+        )}
+      </button>
 
-/**
- * Inner component : confirme le PaymentIntent quand l'utilisateur clique
- * sur le bouton Apple Pay / Google Pay natif.
- */
-function ExpressCheckoutInner({
-  disabled,
-}: {
-  product: Product;
-  variantLabel?: string;
-  quantity: number;
-  disabled?: boolean;
-}) {
-  const stripe = useStripe();
-  const elements = useElements();
-  const [error, setError] = useState<string | null>(null);
-
-  const handleConfirm = async () => {
-    if (!stripe || !elements) return;
-    setError(null);
-
-    const { error: submitError } = await elements.submit();
-    if (submitError) {
-      setError(submitError.message ?? 'Erreur de validation');
-      return;
-    }
-
-    const origin = typeof window !== 'undefined' ? window.location.origin : '';
-    const { error: confirmError } = await stripe.confirmPayment({
-      elements,
-      confirmParams: {
-        return_url: `${origin}/commande/succes`,
-      },
-    });
-
-    if (confirmError) {
-      setError(confirmError.message ?? 'Erreur lors du paiement');
-    }
-  };
-
-  return (
-    <>
-      <ExpressCheckoutElement
-        onConfirm={handleConfirm}
-        options={{
-          // Limiter aux wallets natifs (Apple Pay / Google Pay / Link)
-          // PayPal/Amazon Pay ne s'affichent que s'ils sont activés dans le dashboard
-          buttonType: {
-            applePay: 'buy',
-            googlePay: 'buy',
-          },
-          buttonHeight: 48,
-          paymentMethods: {
-            applePay: 'always',
-            googlePay: 'always',
-            link: 'auto',
-            paypal: 'never',
-            amazonPay: 'never',
-          },
-        }}
-      />
       {disabled && (
         <p className="text-xs text-slate-500 text-center">Sélection incomplète</p>
       )}
       {error && (
         <p className="text-xs text-red-600 text-center">{error}</p>
       )}
-    </>
+    </div>
   );
 }
