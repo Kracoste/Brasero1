@@ -155,7 +155,7 @@ export default function CGVPage() {
             <p>
               En cas de défaut de fabrication, de choc constaté à la réception ou de
               non-conformité, le client est invité à nous contacter dans les plus brefs
-              délais à l&apos;adresse <strong>atelier-lbf@outlook.fr</strong>, en joignant des
+              délais à l&apos;adresse <strong>atelier-lbf@outlook.com</strong>, en joignant des
               photographies détaillées du défaut et une description précise.
             </p>
             <p>
@@ -189,7 +189,7 @@ export default function CGVPage() {
             <p>
               Les présentes CGV sont soumises au droit français. En cas de litige, le client
               est invité à contacter l&apos;Atelier LBF à l&apos;adresse{" "}
-              <strong>atelier-lbf@outlook.fr</strong> pour rechercher une solution amiable.
+              <strong>atelier-lbf@outlook.com</strong> pour rechercher une solution amiable.
               À défaut d&apos;accord amiable, les juridictions françaises seront seules
               compétentes.
             </p>
