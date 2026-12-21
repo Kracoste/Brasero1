@@ -67,7 +67,7 @@ export async function generateMetadata({ params }: VariantPageProps): Promise<Me
     || `Brasero ${shortName} ${finishLabel} Ø${parsed.diameter}cm ${planchaLabel} | Manufacturé en France - Atelier LBF`;
 
   // Meta description optimisée pour la conversion
-  const priceStr = diameterData.price ? ` À partir de ${diameterData.price}€ HT.` : '';
+  const priceStr = diameterData.price ? ` À partir de ${diameterData.price}€.` : '';
   const description = diameterData.metaDescription
     || `Brasero artisanal ${shortName} en ${finishLabel.toLowerCase()} Ø${parsed.diameter}cm avec ${planchaLabel.toLowerCase()}. Manufacturé en France par l'Atelier LBF.${priceStr} Livraison partout en France.`;
 

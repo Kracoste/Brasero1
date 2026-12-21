@@ -11,11 +11,14 @@ import Link from 'next/link';
 import { Minus, Plus, Trash2, ShoppingBag, Shield, Truck, Lock, RotateCcw } from 'lucide-react';
 import { CartCrossSell } from '@/components/CartCrossSell';
 import { PromoCodeInput, type CouponData } from '@/components/PromoCodeInput';
+import { computeCartTotals, getRemainingForFreeShipping, FREE_SHIPPING_THRESHOLD, SHIPPING_COST } from '@/lib/shipping';
 
 export default function PanierPage() {
   const { items, itemCount, totalPrice, loading, updateQuantity, removeItem, clearCart } = useCart();
   const { user } = useAuth();
   const [appliedCoupon, setAppliedCoupon] = useState<CouponData | null>(null);
+  const { shipping, total } = computeCartTotals(totalPrice, appliedCoupon);
+  const remainingForFreeShipping = getRemainingForFreeShipping(totalPrice);
 
   if (loading) {
     return (
@@ -184,23 +187,29 @@ export default function PanierPage() {
                   )}
                   <div className="flex justify-between text-sm">
                     <span className="text-slate-600">Livraison France</span>
-                    {appliedCoupon?.discountType === 'free_shipping' ? (
+                    {shipping === 0 ? (
                       <span className="text-green-600 font-medium">Offerte</span>
                     ) : (
-                      <Price amount={(appliedCoupon?.discountType === 'shipping_discount' || appliedCoupon?.discountType === 'shipping_percent') ? 80 - (appliedCoupon.discount) : 80} />
+                      <Price amount={shipping} />
                     )}
                   </div>
+                  {remainingForFreeShipping > 0 && (
+                    <p className="text-xs text-slate-500">
+                      Plus que {remainingForFreeShipping.toFixed(2).replace('.', ',').replace(',00', '')} € pour la livraison offerte
+                    </p>
+                  )}
                 </div>
 
                 <div className="flex justify-between border-t border-slate-200 pt-4 text-lg font-bold">
                   <span className="text-slate-900">Total estimé</span>
-                  <Price amount={Math.max(0, totalPrice - (appliedCoupon?.discountType !== 'free_shipping' && appliedCoupon?.discountType !== 'shipping_discount' && appliedCoupon?.discountType !== 'shipping_percent' ? (appliedCoupon?.discount ?? 0) : 0)) + (appliedCoupon?.discountType === 'free_shipping' ? 0 : 80 - ((appliedCoupon?.discountType === 'shipping_discount' || appliedCoupon?.discountType === 'shipping_percent') ? (appliedCoupon?.discount ?? 0) : 0))} className="text-slate-900" />
+                  <Price amount={total} className="text-slate-900" />
                 </div>
+                <p className="-mt-2 text-right text-[11px] text-slate-400">TVA non applicable, art. 293 B du CGI</p>
 
                 {totalPrice >= 500 && (
                   <div className="rounded-lg bg-[#f1f5f9] px-3 py-2 text-xs text-[#0f172a] font-medium flex items-center gap-2">
                     <Lock size={12} className="flex-shrink-0" />
-                    <span>ou 3× {Math.ceil((totalPrice + 80) / 3)} € sans frais via Klarna</span>
+                    <span>ou 3× {Math.ceil(total / 3)} € sans frais via Klarna</span>
                   </div>
                 )}
 
@@ -226,7 +235,7 @@ export default function PanierPage() {
                   </div>
                   <div className="flex items-center gap-2 text-xs text-slate-500">
                     <Truck size={14} className="text-[#0f172a] flex-shrink-0" />
-                    <span>Livraison +80 € — Fabrication et livraison sous 2 à 4 semaines</span>
+                    <span>Livraison offerte dès {FREE_SHIPPING_THRESHOLD} € (sinon {SHIPPING_COST} €) — Fabrication et livraison sous 2 à 4 semaines</span>
                   </div>
                   <div className="flex items-center gap-2 text-xs text-slate-500">
                     <Shield size={14} className="text-[#0f172a] flex-shrink-0" />

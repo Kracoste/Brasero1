@@ -24,7 +24,6 @@ export const Price = ({ amount, className, tone = "dark" }: PriceProps) => {
   return (
     <span className={cn(palette.wrapper, className)}>
       <span className="text-2xl font-semibold">{formatCurrency(amount)}</span>
-      <span className={cn("ml-1 text-sm opacity-80", palette.detail)}>HT</span>
     </span>
   );
 };

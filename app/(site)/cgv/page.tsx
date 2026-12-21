@@ -55,9 +55,11 @@ export default function CGVPage() {
           <section className="space-y-2">
             <h2 className="text-lg font-semibold text-slate-900">3. Prix et paiement</h2>
             <p>
-              Les prix affichés sur le site sont indiqués en euros, toutes taxes comprises
-              (TTC), hors frais de livraison. Le montant des frais de livraison est calculé et
-              affiché avant la validation finale de la commande.
+              Les prix affichés sur le site sont indiqués en euros. TVA non applicable,
+              article 293 B du Code général des impôts. Les prix s&apos;entendent hors frais de
+              livraison : la livraison est offerte en France métropolitaine dès 500&nbsp;€ d&apos;achat
+              et facturée 80&nbsp;€ en deçà. Le montant des frais de livraison est affiché avant la
+              validation finale de la commande.
             </p>
             <p>
               Le paiement s&apos;effectue directement en ligne via notre prestataire sécurisé
@@ -81,8 +83,9 @@ export default function CGVPage() {
             <h2 className="text-lg font-semibold text-slate-900">4. Livraison</h2>
             <p>
               Les livraisons sont assurées par transporteur spécialisé (Schenker ou
-              équivalent). Le montant des frais de livraison est estimé en fonction du poids
-              et du volume de la commande, ainsi que de la zone géographique de destination.
+              équivalent). La livraison est offerte dès 500&nbsp;€ d&apos;achat en France
+              métropolitaine ; en deçà, un forfait de 80&nbsp;€ s&apos;applique. Pour les autres
+              destinations, les frais sont indiqués avant la validation de la commande.
             </p>
             <p>
               Nous livrons en France métropolitaine, ainsi qu&apos;en Belgique, au Luxembourg,

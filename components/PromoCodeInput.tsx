@@ -140,7 +140,8 @@ export const PromoCodeInput = ({ cartTotal, email, onApply, onRemove }: PromoCod
     if (coupon.discountType === "shipping_percent") {
       return `-${coupon.discountValue}% livraison`;
     }
-    return `-${coupon.discountValue}€`;
+    // Montant fixe : afficher la remise réellement appliquée (plafonnée au montant des produits)
+    return `-${coupon.discount.toFixed(2).replace('.', ',').replace(',00', '')}€`;
   };
 
   if (status === "success" && appliedCoupon) {

@@ -12,6 +12,7 @@ import { Section } from '@/components/Section';
 import { Container } from '@/components/Container';
 import { Price } from '@/components/Price';
 import { PromoCodeInput, type CouponData } from '@/components/PromoCodeInput';
+import { computeCartTotals } from '@/lib/shipping';
 import { AddressBook, type Address } from '@/components/AddressBook';
 import { createClient } from '@/lib/supabase/client';
 
@@ -108,6 +109,8 @@ export default function CheckoutPage() {
   const [paymentNotice, setPaymentNotice] = useState<string | null>(null);
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
   const [appliedCoupon, setAppliedCoupon] = useState<CouponData | null>(null);
+  const { baseShipping, shipping, productDiscount, total } = computeCartTotals(totalPrice, appliedCoupon);
+  const formatEuro = (value: number) => value.toFixed(2).replace('.', ',') + ' €';
   const [selectedAddressId, setSelectedAddressId] = useState<string | null>(null);
   const supabase = createClient();
 
@@ -695,7 +698,7 @@ export default function CheckoutPage() {
                         </span>
                         <span className="text-sm text-slate-600">Fabrication et livraison • 2 à 4 semaines</span>
                       </div>
-                      <span className="text-sm font-semibold text-slate-900">+80,00 €</span>
+                      <span className="text-sm font-semibold text-slate-900">{baseShipping === 0 ? 'Offerte' : `+${formatEuro(baseShipping)}`}</span>
                     </div>
                     <p className="text-xs text-slate-500">
                       Livraison à domicile avec prise de rendez-vous par SMS. Dépôt au pied du domicile.
@@ -726,7 +729,7 @@ export default function CheckoutPage() {
                       <Image src="/logos/db-schenker.svg" alt="DB Schenker" width={80} height={30} />
                       <div>
                         <p className="font-semibold text-slate-900">Transport Schenker, messagerie standard</p>
-                        <p>Livraison standard • +80,00 €</p>
+                        <p>Livraison standard • {baseShipping === 0 ? 'Offerte' : `+${formatEuro(baseShipping)}`}</p>
                       </div>
                     </div>
                     {deliveryMessage && (
@@ -857,21 +860,26 @@ export default function CheckoutPage() {
                 <span>Sous-total</span>
                 <Price amount={totalPrice} />
               </div>
-              {appliedCoupon && (
+              {appliedCoupon && productDiscount > 0 && (
                 <div className="flex justify-between text-green-600">
                   <span>Réduction ({appliedCoupon.code})</span>
-                  <span>-{appliedCoupon.discount.toFixed(2).replace('.', ',')} €</span>
+                  <span>-{formatEuro(productDiscount)}</span>
                 </div>
               )}
               <div className="flex justify-between text-slate-600">
-                <span>Livraison</span>
-                <span>+80,00 €</span>
+                <span>Livraison{appliedCoupon && shipping < baseShipping ? ` (${appliedCoupon.code})` : ''}</span>
+                {shipping === 0 ? (
+                  <span className="text-green-600 font-medium">Offerte</span>
+                ) : (
+                  <span>+{formatEuro(shipping)}</span>
+                )}
               </div>
             </div>
             <div className="flex justify-between border-t border-slate-200 pt-4 text-lg font-bold text-slate-900">
               <span>Total</span>
-              <Price amount={(appliedCoupon ? totalPrice - appliedCoupon.discount : totalPrice) + 80} />
+              <Price amount={total} />
             </div>
+            <p className="text-right text-[11px] text-slate-400">TVA non applicable, art. 293 B du CGI</p>
             <div className="flex items-center justify-center gap-4 pt-2">
               <div className="flex items-center gap-1.5 text-xs text-slate-500">
                 <svg className="h-4 w-4 text-emerald-600" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" /></svg>

@@ -408,7 +408,7 @@ export default async function ExpeditionPage() {
               {[
                 {
                   question: "Quels sont les frais de livraison ?",
-                  answer: "Les frais de livraison sont calculés en fonction du poids et de la destination. Ils sont affichés clairement lors du passage de commande avant le paiement."
+                  answer: "En France métropolitaine, la livraison est offerte dès 500 € d'achat. En dessous, un forfait de 80 € s'applique. Pour les autres destinations, les frais sont affichés clairement lors du passage de commande, avant le paiement."
                 },
                 {
                   question: "Puis-je choisir une date de livraison ?",

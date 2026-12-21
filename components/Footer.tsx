@@ -155,8 +155,8 @@ export const Footer = ({ storeName, atelierCity }: FooterProps) => {
             <div className="flex flex-col items-center text-center gap-2">
               <Truck className="w-6 h-6 text-slate-900" />
               <div>
-                <p className="text-xs font-semibold text-gray-900">Livraison incluse</p>
-                <p className="text-xs text-gray-600">France métropolitaine</p>
+                <p className="text-xs font-semibold text-gray-900">Livraison offerte</p>
+                <p className="text-xs text-gray-600">Dès 500 € en France métropolitaine</p>
               </div>
             </div>
             <div className="flex flex-col items-center text-center gap-2">
@@ -186,6 +186,7 @@ export const Footer = ({ storeName, atelierCity }: FooterProps) => {
       </div>
       <div className="border-t border-gray-200 py-3 sm:py-4 text-center text-xs text-gray-600">
         © {new Date().getFullYear()} {storeName} — Fabriqué à {atelierCity} (79)
+        <span className="block mt-1 text-[11px] text-gray-500">TVA non applicable, art. 293 B du CGI</span>
       </div>
     </footer>
   );

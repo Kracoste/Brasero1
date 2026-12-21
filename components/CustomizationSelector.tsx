@@ -159,7 +159,7 @@ export function CustomizationSelector({
           </span>
         </div>
         <span className="text-sm font-bold text-[#0f172a]">
-          +{priceSupplement.toFixed(0)} € HT
+          +{priceSupplement.toFixed(0)} €
         </span>
       </button>
 
@@ -298,7 +298,7 @@ export function CustomizationSelector({
           {hasAnyCustomization && (
             <div className="rounded-lg bg-emerald-50 border border-emerald-200 px-4 py-3">
               <p className="text-sm font-medium text-emerald-800">
-                Personnalisation activée — +{priceSupplement.toFixed(0)} € HT
+                Personnalisation activée — +{priceSupplement.toFixed(0)} €
               </p>
               <ul className="mt-1 text-xs text-emerald-700 space-y-0.5">
                 {faceNumbers.map(n => {

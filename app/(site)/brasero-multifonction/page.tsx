@@ -142,7 +142,7 @@ export default async function BraseroMultifonctionPage() {
     },
     {
       question: "Combien coûte un brasero multifonction Atelier LBF ?",
-      answer: "Nos braseros multifonctions commencent à partir de 800€ HT pour le format 50 cm et vont jusqu'à 3 200€ HT pour les grands formats 100 cm en acier corten. Le prix inclut la grille de cuisson. La plancha est disponible en option ou incluse selon le modèle."
+      answer: "Nos braseros multifonctions commencent à partir de 800€ pour le format 50 cm et vont jusqu'à 3 200€ pour les grands formats 100 cm en acier corten. Le prix inclut la grille de cuisson. La plancha est disponible en option ou incluse selon le modèle."
     },
   ];
 

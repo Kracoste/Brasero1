@@ -4,6 +4,7 @@ import { stripe, hasStripeCredentials } from '@/lib/stripe';
 import { getSupabaseAdminClient } from '@/lib/supabase/admin';
 import { createClient } from '@/lib/supabase/server';
 import { checkRateLimit, getClientIP, RATE_LIMIT_PRESETS } from '@/lib/rate-limit';
+import { getShippingCost } from '@/lib/shipping';
 
 type SessionBody = {
   productSlug: string;
@@ -11,8 +12,6 @@ type SessionBody = {
   quantity?: number;
   paymentMethod: 'klarna' | 'wallet';
 };
-
-const SHIPPING_COST_CENTS = 8000;
 
 /**
  * Crée une Session Stripe Checkout pour un achat express depuis la fiche produit :
@@ -90,6 +89,9 @@ export async function POST(request: NextRequest) {
         : `${origin}${firstImage.startsWith('/') ? '' : '/'}${firstImage}`
       : null;
 
+    // Livraison offerte dès le seuil (voir lib/shipping.ts)
+    const shippingCents = Math.round(getShippingCost(price * quantity) * 100);
+
     const session = await stripe.checkout.sessions.create({
       // 'card' inclut Apple Pay / Google Pay sur la page Stripe Checkout
       payment_method_types: paymentMethod === 'klarna' ? ['klarna'] : ['card'],
@@ -107,14 +109,18 @@ export async function POST(request: NextRequest) {
           },
           quantity,
         },
-        {
-          price_data: {
-            currency: 'eur',
-            product_data: { name: 'Livraison — Transport Schenker', images: [], metadata: {} },
-            unit_amount: SHIPPING_COST_CENTS,
-          },
-          quantity: 1,
-        },
+        ...(shippingCents > 0
+          ? [
+              {
+                price_data: {
+                  currency: 'eur',
+                  product_data: { name: 'Livraison — Transport Schenker', images: [], metadata: {} },
+                  unit_amount: shippingCents,
+                },
+                quantity: 1,
+              },
+            ]
+          : []),
       ],
       success_url: `${origin}/commande/succes?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/produits/${productSlug}`,

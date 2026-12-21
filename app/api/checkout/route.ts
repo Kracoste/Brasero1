@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { getShippingCost } from '@/lib/shipping';
 import { headers } from 'next/headers';
 import { stripe, hasStripeCredentials } from '@/lib/stripe';
 import { createClient } from '@/lib/supabase/server';
@@ -240,7 +241,9 @@ export async function POST(request: NextRequest) {
     // L'usage n'est comptabilisé qu'au paiement confirmé (webhook checkout.session.completed)
     let stripeCouponId: string | undefined;
     let couponCodeUsed: string | undefined;
-    const SHIPPING_COST_CENTS = 8000;
+    // Livraison offerte dès FREE_SHIPPING_THRESHOLD € de produits (avant code promo) — voir lib/shipping.ts
+    const productsSubtotal = lineItems.reduce((sum, li) => sum + (li.price_data.unit_amount * li.quantity), 0) / 100;
+    const SHIPPING_COST_CENTS = Math.round(getShippingCost(productsSubtotal) * 100);
     let shippingAmountCents = SHIPPING_COST_CENTS;
     if (couponCode && typeof couponCode === 'string') {
       const supabaseAdmin = getSupabaseAdminClient();
@@ -255,7 +258,7 @@ export async function POST(request: NextRequest) {
         if (coupon) {
           const isExpired = coupon.expires_at && new Date(coupon.expires_at) < new Date();
           const isExhausted = coupon.max_uses && coupon.current_uses >= coupon.max_uses;
-          const cartTotal = lineItems.reduce((sum, li) => sum + (li.price_data.unit_amount * li.quantity), 0) / 100;
+          const cartTotal = productsSubtotal;
           const belowMin = coupon.min_purchase_amount && cartTotal < coupon.min_purchase_amount;
 
           // Vérification limite par utilisateur (email) — seulement les paiements confirmés

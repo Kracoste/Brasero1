@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { getShippingCost, isShippingCoupon } from '@/lib/shipping';
 import { createClient } from '@/lib/supabase/server';
 import { getSupabaseAdminClient } from '@/lib/supabase/admin';
 import { checkRateLimit, getClientIP } from '@/lib/rate-limit';
@@ -103,7 +104,14 @@ export async function POST(request: NextRequest) {
     }
 
     // Calculer la réduction
-    const SHIPPING_COST = 80; // € — doit rester aligné avec checkout
+    // Frais de port réels de ce panier (0 si livraison déjà offerte) — voir lib/shipping.ts
+    const SHIPPING_COST = getShippingCost(total);
+    if (isShippingCoupon(coupon.discount_type) && SHIPPING_COST === 0) {
+      return NextResponse.json(
+        { valid: false, error: 'La livraison est déjà offerte pour cette commande' },
+        { status: 200 }
+      );
+    }
     let discount = 0;
     if (coupon.discount_type === 'percentage') {
       discount = (total * coupon.discount_value) / 100;

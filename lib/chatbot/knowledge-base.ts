@@ -26,7 +26,7 @@ export const FAQ_ENTRIES: FaqEntry[] = [
   {
     keywords: ['frais de livraison', 'prix livraison', 'cout livraison', 'coût livraison', 'gratuit', 'frais de port', 'port'],
     question: 'La livraison est-elle gratuite ?',
-    answer: 'La **livraison est offerte** sur l\'ensemble de nos braseros en France métropolitaine. Pour les accessoires seuls, les frais de port sont calculés en fonction du poids.',
+    answer: 'La **livraison est offerte dès 500 € d\'achat** en France métropolitaine, ce qui couvre l\'ensemble de nos braseros. En dessous de 500 €, la livraison est facturée **80 €**. Livraison à domicile par Transport Schenker, avec prise de rendez-vous par SMS.',
     category: 'livraison',
   },
   {
@@ -80,13 +80,13 @@ export const FAQ_ENTRIES: FaqEntry[] = [
   {
     keywords: ['paiement', 'payer', 'cb', 'carte', 'virement', 'paypal', 'moyen de paiement'],
     question: 'Quels moyens de paiement acceptez-vous ?',
-    answer: 'Nous acceptons les **cartes bancaires** (Visa, Mastercard, CB) via notre plateforme sécurisée **Stripe**. Le paiement est 100% sécurisé avec chiffrement SSL.',
+    answer: 'Nous acceptons les **cartes bancaires** (Visa, Mastercard, CB), **Apple Pay** et **Google Pay** via notre plateforme sécurisée **Stripe**, ainsi que le **paiement en 3 fois sans frais avec Klarna**. Le paiement est 100% sécurisé avec chiffrement SSL.',
     category: 'paiement',
   },
   {
     keywords: ['plusieurs fois', 'facilité', 'échelonné', 'mensualité', '3 fois', '4 fois', '3x', '4x'],
     question: 'Puis-je payer en plusieurs fois ?',
-    answer: 'Actuellement, nous ne proposons pas le paiement en plusieurs fois. Le règlement s\'effectue **en une seule fois** par carte bancaire au moment de la commande.',
+    answer: 'Oui ! Vous pouvez payer **en 3 fois sans frais avec Klarna**. Choisissez simplement **Klarna** au moment du paiement, ou cliquez sur **« Payer en plusieurs fois »** directement sur la fiche produit. Exemple : un brasero à 1 200 € revient à 3 mensualités de 400 €. Sous réserve d\'acceptation par Klarna.',
     category: 'paiement',
   },
 
@@ -120,7 +120,7 @@ export const FAQ_ENTRIES: FaqEntry[] = [
   {
     keywords: ['budget', 'prix', 'combien', 'cher', 'coût', 'tarif', 'moins cher', 'pas cher', 'entrée de gamme'],
     question: 'Quels sont vos prix ?',
-    answer: 'Nos prix varient selon le modèle et la taille :\n\n• **L\'Obélix** : 850€ (50cm) · 1 400€ (80cm) · 1 850€ (100cm)\n• **Le Coffy** : 850€ (50cm) · 1 300€ (80cm) · 1 649€ (100cm)\n• **Le Morris** : 3 200€ (80cm) · 3 700€ (100cm)\n• **Le Fermier** : 1 550€ (80cm)\n• **Fendeur à bûches** : 80€\n\nTous les prix incluent la **plancha** et la **livraison offerte** en France.',
+    answer: 'Nos prix de départ selon le modèle et la taille :\n\n• **Le Coffy** : 500€ (50cm) · 750€ (80cm) · 1 200€ (100cm)\n• **L\'Obélix** : 849,98€ (50cm) · 1 250€ (80cm) · 1 850€ (100cm)\n• **Le Morris** : 2 499,99€ (80cm) · 3 000€ (100cm)\n• **Le Fermier** : 1 350€ (80cm)\n• **Range-bûches corten** : 250€\n• **Fendeur à bûches** : 80€\n\nLe prix final dépend de la finition et de la plancha choisies sur la fiche produit. **Livraison offerte dès 500 €** en France métropolitaine, et paiement possible **en 3 fois sans frais avec Klarna**. TVA non applicable (art. 293 B du CGI).',
     category: 'choix',
   },
 

@@ -455,7 +455,7 @@ export function ProductPurchaseSection({ product, compatibleAccessorySlugs, prel
                   <div className="flex flex-col gap-0.5">
                     {isPricePromo && (
                       <span className="text-base sm:text-lg font-medium text-red-600 line-through decoration-2">
-                        {(promoOldPrice ?? 0).toFixed(2).replace('.', ',')} € HT
+                        {(promoOldPrice ?? 0).toFixed(2).replace('.', ',')} €
                       </span>
                     )}
                     <Price amount={promoNewPrice} className="font-display text-3xl sm:text-4xl font-light text-slate-900 tracking-tight" />
@@ -485,7 +485,7 @@ export function ProductPurchaseSection({ product, compatibleAccessorySlugs, prel
             )}
             {customizationSupplement > 0 && !showPriceBreakdown && (
               <p className="text-sm text-slate-500">
-                Dont personnalisation : +{customizationSupplement.toFixed(2).replace('.', ',')} € HT
+                Dont personnalisation : +{customizationSupplement.toFixed(2).replace('.', ',')} €
               </p>
             )}
             {selectedAccessories.length > 0 && (
