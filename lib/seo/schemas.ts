@@ -407,10 +407,18 @@ export function generateProductSchema(
       unitCode: "CMT",
     };
   }
-  if (product.diameter) {
+  const schemaWidth = product.diameter || product.width;
+  if (schemaWidth) {
     schema.width = {
       "@type": "QuantitativeValue",
-      value: product.diameter,
+      value: schemaWidth,
+      unitCode: "CMT",
+    };
+  }
+  if (!product.diameter && product.length) {
+    schema.depth = {
+      "@type": "QuantitativeValue",
+      value: product.length,
       unitCode: "CMT",
     };
   }

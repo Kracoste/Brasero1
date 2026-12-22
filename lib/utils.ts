@@ -23,30 +23,22 @@ export const formatDimensions = (product: {
   }
   
   const { width, length, height, diameter } = product;
-  
-  // Si on a largeur, longueur et hauteur
-  if (width && length && height) {
-    return `L${width} x l${length} x h${height} cm`;
-  }
-  
-  // Si on a largeur et longueur
-  if (width && length) {
-    return `L${width} x l${length} cm`;
-  }
-  
-  // Si on a seulement le diamètre (produits ronds)
+
+  // Produits ronds (braseros, housses…) : le diamètre est la dimension utile
   if (diameter) {
-    if (height) {
-      return `Ø${diameter} x h${height} cm`;
-    }
-    return `Ø${diameter} cm`;
+    return height ? `Ø${diameter} x h${height} cm` : `Ø${diameter} cm`;
   }
-  
-  // Si on a seulement hauteur
-  if (height) {
-    return `h${height} cm`;
+
+  // Produits rectangulaires : L = longueur, l = largeur, h = hauteur (comme dans l'admin)
+  const parts = [
+    length ? `L${length}` : null,
+    width ? `l${width}` : null,
+    height ? `h${height}` : null,
+  ].filter(Boolean);
+  if (parts.length > 0) {
+    return `${parts.join(" x ")} cm`;
   }
-  
+
   return "-";
 };
 

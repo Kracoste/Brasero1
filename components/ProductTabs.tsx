@@ -57,7 +57,9 @@ export const ProductTabs = ({ product, accessories = [], faqOptions, specsOverri
   const effectiveLength = specsOverrides?.length;
   const effectiveWidth = specsOverrides?.width;
   const effectiveWeight = specsOverrides?.weight ?? (product.specs?.poids || (product.weight ? `${product.weight} kg` : undefined));
-  const effectivePlanchaMaterial = specsOverrides?.planchaMaterial ?? product.specs?.planchaMaterial;
+  // La matière de plancha n'a de sens que pour les braseros et les planchas (pas pour un range-bûches, une housse…)
+  const hasPlancha = product.category === 'brasero' || (product.category as string) === 'plancha';
+  const effectivePlanchaMaterial = hasPlancha ? (specsOverrides?.planchaMaterial ?? product.specs?.planchaMaterial) : undefined;
   const effectiveBowlThickness = specsOverrides?.bowlThickness ?? product.bowlThickness;
   const effectiveBaseThickness = specsOverrides?.baseThickness ?? product.baseThickness;
   const effectiveFuel = product.specs?.fuelType?.length ? product.specs.fuelType.join(' / ') : (product.specs?.fuel || 'Bois');
@@ -252,18 +254,19 @@ export const ProductTabs = ({ product, accessories = [], faqOptions, specsOverri
               </div>
 
               <dl className="text-sm text-gray-700">
-                {(product.customSpecs ??
+                {(product.customSpecs?.length ? product.customSpecs :
                   [
                     { label: "Marque", value: "Atelier LBF" },
                     { label: "Fabrication", value: product.madeIn || "France" },
-                    { label: "Matière du socle", value: effectiveMaterial },
+                    { label: product.category === "brasero" ? "Matière du socle" : "Matière", value: effectiveMaterial },
                     effectiveDiameter ? { label: "Diamètre", value: `${effectiveDiameter} cm` } : null,
                     effectiveHeight ? { label: "Hauteur", value: `${effectiveHeight} cm` } : null,
-                    (effectiveLength || effectiveWidth) ? { label: "Dimensions socle", value: `${effectiveLength ?? product.length} × ${effectiveWidth ?? product.width} cm` } : null,
+                    (effectiveLength || product.length) ? { label: product.category === "brasero" ? "Longueur socle" : "Longueur", value: `${effectiveLength || product.length} cm` } : null,
+                    (effectiveWidth || product.width) ? { label: product.category === "brasero" ? "Largeur socle" : "Largeur", value: `${effectiveWidth || product.width} cm` } : null,
                     effectiveWeight ? { label: "Poids", value: typeof effectiveWeight === 'number' ? `${effectiveWeight} kg` : (String(effectiveWeight).includes('kg') ? effectiveWeight : `${effectiveWeight} kg`) } : (product.weight ? { label: "Poids", value: `${product.weight} kg` } : null),
                     effectiveBowlThickness ? { label: "Épaisseur cuve/bol", value: `${effectiveBowlThickness} mm` } : (product.specs?.epaisseur ? { label: "Épaisseur cuve/bol", value: product.specs.epaisseur } : null),
                     effectiveBaseThickness ? { label: "Épaisseur socle", value: `${effectiveBaseThickness} mm` } : null,
-                    { label: "Combustible", value: effectiveFuel },
+                    product.category === "brasero" ? { label: "Combustible", value: effectiveFuel } : null,
                     effectivePlanchaMaterial ? { label: "Matière plancha", value: effectivePlanchaMaterial === 'inox' ? 'Inox' : 'Acier carbone' } : null,
                     effectivePainting ? { label: "Peinture", value: effectivePainting } : null,
                     product.specs?.numberOfGuests ? { label: "Convives", value: product.specs.numberOfGuests } : null,

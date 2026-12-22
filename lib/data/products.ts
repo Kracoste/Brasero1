@@ -25,7 +25,7 @@ async function getReadClient() {
   }
 }
 
-export const PRODUCT_COLUMNS = 'slug, name, price, compare_price, discount_percent, promo_code, short_description, description, category, badge, images, material, diameter, thickness, height, weight, bowl_thickness, base_thickness, warranty, availability, shipping, popularScore, on_demand, specs, highlights, features, faq, customSpecs, location, variants, config_images, configurations, seo_content, customization';
+export const PRODUCT_COLUMNS = 'slug, name, price, compare_price, discount_percent, promo_code, short_description, description, category, badge, images, material, diameter, length, width, thickness, height, weight, bowl_thickness, base_thickness, warranty, availability, shipping, popularScore, on_demand, specs, highlights, features, faq, customSpecs, location, variants, config_images, configurations, seo_content, customization';
 
 export async function getProduct(slug: string): Promise<Product | null> {
   const supabase = await getReadClient();
