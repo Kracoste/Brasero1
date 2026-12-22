@@ -18,7 +18,7 @@ export const revalidate = 120;
 // `title.absolute` évite que le gabarit du layout (« %s | Atelier LBF ») ajoute le nom une 2e fois.
 const HOME_TITLE = "Brasero plancha artisanal fabriqué en France | Atelier LBF"; // ≤ 60 caractères
 const HOME_DESCRIPTION =
-  "Braseros plancha fabriqués à la main en France : Coffy, Obélix, Morris et Fermier, de 50 à 100 cm. Livraison offerte en France dès 500 €, paiement en 3x."; // ≤ 155 caractères
+  "Braseros plancha et range-bûches fabriqués à la main en France : Coffy, Obélix, Morris, Fermier. Livraison offerte en France dès 500 €, paiement en 3x."; // ≤ 155 caractères
 const HOME_OG_IMAGE = {
   url: "/og/accueil.jpg",
   width: 1200,
@@ -69,19 +69,19 @@ const MODELS = [
     slugs: ["brasero-acier-100-l-obelix", "brasero-obelix-50", "brasero-obelix-80"],
   },
   {
-    name: "Le Morris",
-    tagline: "Le contemporain, sur son socle d'acier aux lignes franches.",
-    slugs: ["brasero-en-acier-80-lemorris", "brasero-morris-100"],
-  },
-  {
     name: "Le Fermier",
     tagline: "L'authentique, en acier corten à la patine vivante.",
     slugs: ["le-fermier"],
   },
 ] as const;
 
-// Accessoire mis en avant après les braseros
+// Accessoire présenté dans la grille « La collection », avec les braseros
 const LOG_STORE_SLUG = "range-buches-corten";
+const LOG_STORE_CARD = {
+  name: "Le Range-bûches",
+  tagline: "Le bois toujours sec, à portée de main du brasero.",
+  detail: "Acier corten",
+};
 
 const SIZE_GUIDE = [
   { size: "50 cm", guests: "2 à 4 personnes", use: "Terrasse, balcon, petits jardins" },
@@ -203,11 +203,14 @@ export default async function HomePage() {
     );
     return [
       {
-        ...model,
+        name: model.name,
+        tagline: model.tagline,
         href: `/produits/${main.slug}`,
         image: firstImage(main.images),
-        minPrice: prices.length ? Math.min(...prices) : null,
-        sizes,
+        alt: `Brasero plancha ${model.name} — Atelier LBF`,
+        price: prices.length ? Math.min(...prices) : null,
+        fromPrice: true, // options (taille, finition, plancha) : le prix peut varier
+        detail: sizes.length > 0 ? sizes.map((s) => `Ø ${s}`).join(" · ") : null,
       },
     ];
   });
@@ -221,7 +224,23 @@ export default async function HomePage() {
       }
     : null;
 
-  const prices = models.map((m) => m.minPrice).filter((p): p is number => p !== null);
+  // Grille « La collection » : les braseros, puis le range-bûches
+  const collection = logStore
+    ? [
+        ...models,
+        {
+          ...LOG_STORE_CARD,
+          href: logStore.href,
+          image: logStore.image,
+          alt: "Range-bûches en acier corten Atelier LBF",
+          price: Number.isFinite(logStore.price) && logStore.price > 0 ? logStore.price : null,
+          fromPrice: false,
+        },
+      ]
+    : models;
+
+  // Prix d'appel du hero : braseros uniquement
+  const prices = models.map((m) => m.price).filter((p): p is number => p !== null);
   const startingPrice = prices.length ? Math.min(...prices) : null;
   const faqSchema = generateFAQSchema(HOME_FAQ);
 
@@ -230,6 +249,21 @@ export default async function HomePage() {
       {/* Schema.org Store enrichi pour la page d'accueil */}
       <JsonLd data={generateStoreSchema(settings)} />
       {faqSchema && <JsonLd data={faqSchema} />}
+
+      {/* ItemList : indique à Google les produits mis en avant dans « La collection » */}
+      {collection.length > 0 && (
+        <JsonLd data={{
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          "name": "Braseros plancha et accessoires d'extérieur Atelier LBF",
+          "itemListElement": collection.map((item, index) => ({
+            "@type": "ListItem",
+            "position": index + 1,
+            "name": item.name,
+            "url": `https://www.atelier-lbf.fr${item.href}`,
+          })),
+        }} />
+      )}
 
       {/* VideoObject pour la vidéo hero : améliore le référencement dans l'onglet Vidéos Google */}
       <JsonLd data={{
@@ -244,7 +278,7 @@ export default async function HomePage() {
       }} />
 
       {/* ── 1. HERO VIDÉO ─────────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden h-[82svh] min-h-[540px] max-h-[860px] bg-[#2b231d]">
+      <section className="relative overflow-hidden h-[82svh] min-h-[540px] max-h-[860px] bg-[#1c1917]">
         <Image
           src="/acceuil/video_brasero_poster.webp"
           alt="Brasero plancha artisanal Atelier LBF allumé au bord d'une piscine"
@@ -329,15 +363,16 @@ export default async function HomePage() {
                 La collection
               </span>
               <h2 className="mt-6 font-display text-3xl sm:text-4xl lg:text-5xl font-light text-stone-900 leading-[1.15] tracking-tight">
-                Nos braseros plancha, <span className="italic font-normal">un caractère chacun</span>
+                Nos braseros plancha et accessoires d&apos;extérieur, <span className="italic font-normal">un caractère chacun</span>
               </h2>
               <p className="mt-6 text-base sm:text-lg text-stone-600 leading-relaxed">
-                Choisissez votre modèle, puis sa taille, sa finition et sa plancha sur la fiche produit.
+                Choisissez votre brasero, puis sa taille, sa finition et sa plancha sur la fiche produit.
+                Complétez votre coin feu avec notre range-bûches en acier corten.
               </p>
             </div>
 
             <ul className="mt-10 sm:mt-14 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
-              {models.map((model) => (
+              {collection.map((model) => (
                 <li key={model.href}>
                   <Link
                     href={model.href}
@@ -347,7 +382,7 @@ export default async function HomePage() {
                       {model.image && (
                         <Image
                           src={model.image}
-                          alt={`Brasero plancha ${model.name} — Atelier LBF`}
+                          alt={model.alt}
                           fill
                           sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                           className="object-contain p-3 sm:p-4 transition duration-500 group-hover:scale-[1.03]"
@@ -357,16 +392,18 @@ export default async function HomePage() {
                     <div className="flex flex-1 flex-col p-4 sm:p-6">
                       <h3 className="font-display text-lg sm:text-2xl font-light text-stone-900">{model.name}</h3>
                       <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-stone-600 leading-relaxed">{model.tagline}</p>
-                      {model.sizes.length > 0 && (
+                      {model.detail && (
                         <p className="mt-2 sm:mt-3 text-[10px] sm:text-xs uppercase tracking-[0.12em] sm:tracking-[0.15em] text-stone-500">
-                          {model.sizes.map((s) => `Ø ${s}`).join(" · ")}
+                          {model.detail}
                         </p>
                       )}
                       <div className="mt-auto pt-4 sm:pt-6 flex items-end justify-between gap-3">
-                        {model.minPrice !== null && (
+                        {model.price !== null && (
                           <p className="text-stone-900">
-                            <span className="block text-[10px] sm:text-[11px] uppercase tracking-wider text-stone-500">À partir de</span>
-                            <span className="text-base sm:text-xl font-semibold">{formatCurrency(model.minPrice)}</span>
+                            <span className="block text-[10px] sm:text-[11px] uppercase tracking-wider text-stone-500">
+                              {model.fromPrice ? "À partir de" : "Prix"}
+                            </span>
+                            <span className="text-base sm:text-xl font-semibold">{formatCurrency(model.price)}</span>
                           </p>
                         )}
                         <span className="hidden sm:inline-flex items-center gap-1 text-xs font-medium uppercase tracking-wider text-stone-900 underline decoration-stone-300 underline-offset-4 group-hover:decoration-stone-900">
@@ -408,69 +445,6 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* ── 3 bis. RANGE-BÛCHES ───────────────────────────────────────────── */}
-      {logStore && (
-        <section className="py-20 sm:py-28">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-              <Link href={logStore.href} className="relative block aspect-[4/3] overflow-hidden bg-[#f3efe9] group">
-                {logStore.image && (
-                  <Image
-                    src={logStore.image}
-                    alt="Range-bûches en acier corten Atelier LBF pour stocker le bois de chauffage à l'extérieur"
-                    fill
-                    sizes="(min-width: 1024px) 50vw, 100vw"
-                    className="object-contain p-8 transition duration-500 group-hover:scale-[1.03]"
-                  />
-                )}
-              </Link>
-              <div className="space-y-6">
-                <span className="text-[10px] sm:text-xs font-medium uppercase tracking-[0.3em] text-stone-500">
-                  Complétez votre coin feu
-                </span>
-                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-light text-stone-900 leading-[1.15] tracking-tight">
-                  Le range-bûches <span className="italic font-normal">en acier corten</span>
-                </h2>
-                <p className="text-base sm:text-lg text-stone-600 leading-loose">
-                  Un bon feu commence par un bois bien sec. Notre range-bûches garde votre bois de
-                  chauffage à l&apos;abri de l&apos;humidité du sol tout en laissant circuler l&apos;air&nbsp;:
-                  les bûches continuent de sécher, saison après saison, à portée de main du brasero.
-                </p>
-                <ul className="space-y-3 text-sm sm:text-base text-stone-600">
-                  {[
-                    "Acier corten : sa patine protectrice résiste aux intempéries, sans peinture ni entretien.",
-                    "Assorti à nos braseros, et tout particulièrement au Fermier et aux finitions corten.",
-                    "Pensé pour rester dehors toute l'année, fabriqué dans notre atelier en France.",
-                  ].map((item) => (
-                    <li key={item} className="flex gap-3">
-                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#b4622d]" aria-hidden="true" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="flex flex-wrap items-center gap-6 pt-2">
-                  <Link
-                    href={logStore.href}
-                    className="inline-flex items-center justify-center gap-2 bg-stone-900 px-8 sm:px-10 py-3.5 text-xs sm:text-sm font-medium uppercase tracking-wider text-white transition hover:bg-stone-700"
-                  >
-                    Découvrir le range-bûches
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                  {Number.isFinite(logStore.price) && logStore.price > 0 && (
-                    <span className="text-stone-900">
-                      <span className="text-xl font-semibold">{formatCurrency(logStore.price)}</span>
-                    </span>
-                  )}
-                </div>
-                <p className="text-sm text-stone-500">
-                  Commandé avec votre brasero, il voyage avec lui&nbsp;: la livraison est offerte dès 500&nbsp;€ d&apos;achat.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
-
       {/* ── 4. POURQUOI ATELIER LBF ───────────────────────────────────────── */}
       <section className="py-20 sm:py-28 bg-[#faf8f5]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -495,7 +469,7 @@ export default async function HomePage() {
       </section>
 
       {/* ── 5. COMMENT ÇA SE PASSE ────────────────────────────────────────── */}
-      <section className="py-20 sm:py-24 bg-[#2b231d] text-white">
+      <section className="py-20 sm:py-24 bg-[#1c1917] text-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto">
             <span className="text-[10px] sm:text-xs font-medium uppercase tracking-[0.3em] text-white/60">
@@ -692,7 +666,7 @@ export default async function HomePage() {
       </section>
 
       {/* ── 9. APPEL À L'ACTION FINAL ─────────────────────────────────────── */}
-      <section className="py-20 sm:py-24 bg-[#2b231d] text-white text-center">
+      <section className="py-20 sm:py-24 bg-[#1c1917] text-white text-center">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight">
             Prêt à rallumer <span className="italic font-normal">le feu</span>&nbsp;?

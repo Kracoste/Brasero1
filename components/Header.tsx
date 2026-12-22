@@ -4,10 +4,10 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { Heart, Menu, Package, ShoppingBag, User, X, LogOut } from 'lucide-react';
+import { ChevronDown, Heart, Menu, Package, ShoppingBag, User, X, LogOut } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
-import { navLinks } from '@/components/navigation';
+import { accessoryLinks, navLinks } from '@/components/navigation';
 import { useCart } from '@/lib/cart-context';
 import { useFavorites } from "@/lib/favorites-context";
 import { useAuth } from '@/lib/auth-context';
@@ -19,11 +19,16 @@ export const Header = () => {
   const { user, isAdmin } = useAuth();
   const [open, setOpen] = useState(false);
   const [accessoriesOpen, setAccessoriesOpen] = useState(false);
+  const [mobileAccessoriesOpen, setMobileAccessoriesOpen] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const accessoriesTimer = useRef<NodeJS.Timeout | null>(null);
   const accountTimer = useRef<NodeJS.Timeout | null>(null);
 
   const toggle = () => setOpen((prev) => !prev);
+  const closeMobileMenu = () => {
+    setOpen(false);
+    setMobileAccessoriesOpen(false);
+  };
 
   useEffect(() => {
     if (typeof document === 'undefined') return;
@@ -89,30 +94,18 @@ export const Header = () => {
                           accessoriesOpen ? "flex opacity-100" : "hidden opacity-0",
                         )}
                       >
-                        <Link
-                          href="/produits?category=range-buches"
-                          className="px-4 py-3 text-[0.9rem] font-semibold text-[#8b2d2d] hover:bg-slate-50"
-                        >
-                          Range-bûches
-                        </Link>
-                        <Link
-                          href="/produits?category=fendeur"
-                          className="px-4 py-3 text-[0.9rem] font-medium text-slate-700 hover:bg-slate-50"
-                        >
-                          Fendeur à bûches
-                        </Link>
-                        <Link
-                          href="/produits?category=housse-protection"
-                          className="px-4 py-3 text-[0.9rem] font-medium text-slate-700 hover:bg-slate-50"
-                        >
-                          Housses de protection
-                        </Link>
-                        <Link
-                          href="/produits?category=accessoire"
-                          className="px-4 py-3 text-[0.9rem] font-medium text-slate-700 hover:bg-slate-50"
-                        >
-                          Tous nos accessoires
-                        </Link>
+                        {accessoryLinks.map((item) => (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            className={cn(
+                              "px-4 py-3 text-[0.9rem] hover:bg-slate-50",
+                              item.highlight ? "font-semibold text-[#8b2d2d]" : "font-medium text-slate-700",
+                            )}
+                          >
+                            {item.label}
+                          </Link>
+                        ))}
                       </div>
                     </div>
                   );
@@ -271,19 +264,54 @@ export const Header = () => {
       {open && (
         <div className="border-t border-slate-200 bg-white px-4 py-4 lg:hidden">
           <nav aria-label="Navigation principale" className="flex flex-col gap-3">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-slate-900"
-              >
-                {link.label}
-              </Link>
-            ))}
+            {navLinks.map((link) =>
+              link.label === "Accessoires" ? (
+                <div key={link.href} className="rounded-lg border border-slate-200">
+                  <button
+                    type="button"
+                    onClick={() => setMobileAccessoriesOpen((prev) => !prev)}
+                    aria-expanded={mobileAccessoriesOpen}
+                    aria-controls="mobile-accessories-menu"
+                    className="flex w-full items-center justify-between px-3 py-2 text-sm font-medium text-slate-900"
+                  >
+                    {link.label}
+                    <ChevronDown
+                      className={cn("h-4 w-4 transition-transform", mobileAccessoriesOpen && "rotate-180")}
+                      aria-hidden="true"
+                    />
+                  </button>
+                  {mobileAccessoriesOpen && (
+                    <div id="mobile-accessories-menu" className="flex flex-col border-t border-slate-100 py-1">
+                      {accessoryLinks.map((item) => (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          onClick={closeMobileMenu}
+                          className={cn(
+                            "px-5 py-2.5 text-sm",
+                            item.highlight ? "font-semibold text-[#8b2d2d]" : "text-slate-700",
+                          )}
+                        >
+                          {item.label}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={closeMobileMenu}
+                  className="rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-slate-900"
+                >
+                  {link.label}
+                </Link>
+              ),
+            )}
             <Link
               href="/recettes"
-              onClick={() => setOpen(false)}
+              onClick={closeMobileMenu}
               className="bg-slate-900 px-3 py-2 text-center text-xs uppercase tracking-wider font-medium text-white"
             >
               Recettes
@@ -291,7 +319,7 @@ export const Header = () => {
             {user && isAdmin && (
               <Link
                 href="/admin"
-                onClick={() => setOpen(false)}
+                onClick={closeMobileMenu}
                 className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-center text-sm font-semibold text-amber-700"
               >
                 Dashboard Admin
@@ -301,7 +329,7 @@ export const Header = () => {
               <>
                 <Link
                   href="/mon-compte/commandes"
-                  onClick={() => setOpen(false)}
+                  onClick={closeMobileMenu}
                   className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-center text-sm font-semibold text-amber-700 flex items-center justify-center gap-2"
                 >
                   <Package size={16} />
@@ -309,14 +337,14 @@ export const Header = () => {
                 </Link>
                 <Link
                   href="/mon-compte"
-                  onClick={() => setOpen(false)}
+                  onClick={closeMobileMenu}
                   className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-center text-sm font-semibold text-slate-900"
                 >
                   Mon profil
                 </Link>
                 <button
                   type="button"
-                  onClick={() => { setOpen(false); window.location.href = '/api/auth/logout-redirect'; }}
+                  onClick={() => { closeMobileMenu(); window.location.href = '/api/auth/logout-redirect'; }}
                   className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-center text-sm font-semibold text-red-600"
                 >
                   Déconnexion
@@ -326,14 +354,14 @@ export const Header = () => {
               <>
                 <Link
                   href="/connexion"
-                  onClick={() => setOpen(false)}
+                  onClick={closeMobileMenu}
                   className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-center text-sm font-semibold text-slate-900"
                 >
                   Connexion
                 </Link>
                 <Link
                   href="/inscription"
-                  onClick={() => setOpen(false)}
+                  onClick={closeMobileMenu}
                   className="rounded-lg bg-[#ff5751] px-3 py-2 text-center text-sm font-semibold text-white"
                 >
                   Inscription
