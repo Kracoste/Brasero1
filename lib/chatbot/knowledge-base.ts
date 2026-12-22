@@ -26,7 +26,7 @@ export const FAQ_ENTRIES: FaqEntry[] = [
   {
     keywords: ['frais de livraison', 'prix livraison', 'cout livraison', 'coût livraison', 'gratuit', 'frais de port', 'port'],
     question: 'La livraison est-elle gratuite ?',
-    answer: 'La **livraison est offerte dès 500 € d\'achat** en France métropolitaine, ce qui couvre l\'ensemble de nos braseros. En dessous de 500 €, la livraison est facturée **80 €**. Livraison à domicile par Transport Schenker, avec prise de rendez-vous par SMS.',
+    answer: 'La **livraison est offerte dès 500 € d\'achat** en France métropolitaine, ce qui couvre l\'ensemble de nos braseros. En dessous de 500 €, la livraison est facturée **80 €**. Pour la **Belgique, le Luxembourg et l\'Allemagne**, la livraison est facturée **80 €** quel que soit le montant. Livraison à domicile par Transport Schenker, avec prise de rendez-vous par SMS.',
     category: 'livraison',
   },
   {

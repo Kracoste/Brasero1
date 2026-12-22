@@ -12,13 +12,15 @@ export interface CouponData {
 interface PromoCodeInputProps {
   cartTotal: number;
   email?: string;
+  /** Pays de livraison (si connu) : la livraison n'est offerte qu'en France métropolitaine */
+  country?: string;
   onApply: (couponData: CouponData) => void;
   onRemove: () => void;
 }
 
 const STORAGE_KEY = "brasero:applied-coupon";
 
-export const PromoCodeInput = ({ cartTotal, email, onApply, onRemove }: PromoCodeInputProps) => {
+export const PromoCodeInput = ({ cartTotal, email, country, onApply, onRemove }: PromoCodeInputProps) => {
   const [code, setCode] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
@@ -40,7 +42,7 @@ export const PromoCodeInput = ({ cartTotal, email, onApply, onRemove }: PromoCod
           const response = await fetch("/api/coupons/validate", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ code: saved.code, cartTotal, email: email || undefined }),
+            body: JSON.stringify({ code: saved.code, cartTotal, email: email || undefined, country }),
           });
           const data = await response.json();
           if (!response.ok || data.valid === false) {
@@ -80,7 +82,7 @@ export const PromoCodeInput = ({ cartTotal, email, onApply, onRemove }: PromoCod
       const response = await fetch("/api/coupons/validate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ code: trimmed, cartTotal, email: email || undefined }),
+        body: JSON.stringify({ code: trimmed, cartTotal, email: email || undefined, country }),
       });
 
       if (response.status === 429) {

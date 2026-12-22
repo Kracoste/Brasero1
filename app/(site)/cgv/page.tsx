@@ -84,8 +84,9 @@ export default function CGVPage() {
             <p>
               Les livraisons sont assurées par transporteur spécialisé (Schenker ou
               équivalent). La livraison est offerte dès 500&nbsp;€ d&apos;achat en France
-              métropolitaine ; en deçà, un forfait de 80&nbsp;€ s&apos;applique. Pour les autres
-              destinations, les frais sont indiqués avant la validation de la commande.
+              métropolitaine ; en deçà, un forfait de 80&nbsp;€ s&apos;applique. Pour la Belgique,
+              le Luxembourg et l&apos;Allemagne, un forfait de 80&nbsp;€ s&apos;applique quel que
+              soit le montant de la commande. La Suisse est livrée sur devis.
             </p>
             <p>
               Nous livrons en France métropolitaine, ainsi qu&apos;en Belgique, au Luxembourg,

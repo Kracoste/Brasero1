@@ -408,7 +408,7 @@ export default async function ExpeditionPage() {
               {[
                 {
                   question: "Quels sont les frais de livraison ?",
-                  answer: "En France métropolitaine, la livraison est offerte dès 500 € d'achat. En dessous, un forfait de 80 € s'applique. Pour les autres destinations, les frais sont affichés clairement lors du passage de commande, avant le paiement."
+                  answer: "En France métropolitaine, la livraison est offerte dès 500 € d'achat. En dessous, un forfait de 80 € s'applique. Pour la Belgique, le Luxembourg et l'Allemagne, la livraison est facturée 80 € quel que soit le montant. La Suisse est livrée sur devis."
                 },
                 {
                   question: "Puis-je choisir une date de livraison ?",

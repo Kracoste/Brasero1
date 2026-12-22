@@ -235,7 +235,7 @@ export default function PanierPage() {
                   </div>
                   <div className="flex items-center gap-2 text-xs text-slate-500">
                     <Truck size={14} className="text-[#0f172a] flex-shrink-0" />
-                    <span>Livraison offerte dès {FREE_SHIPPING_THRESHOLD} € (sinon {SHIPPING_COST} €) — Fabrication et livraison sous 2 à 4 semaines</span>
+                    <span>Livraison offerte dès {FREE_SHIPPING_THRESHOLD} € en France métropolitaine (sinon {SHIPPING_COST} €, et {SHIPPING_COST} € à l&apos;étranger) — Fabrication et livraison sous 2 à 4 semaines</span>
                   </div>
                   <div className="flex items-center gap-2 text-xs text-slate-500">
                     <Shield size={14} className="text-[#0f172a] flex-shrink-0" />

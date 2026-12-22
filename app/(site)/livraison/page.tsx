@@ -102,10 +102,10 @@ export default async function LivraisonPage() {
 
   const zones = [
     { country: "France métropolitaine", delay: "2 à 4 semaines", price: "Offerte dès 500 €, sinon 80 €" },
-    { country: "Belgique", delay: "3 à 5 semaines", price: "Selon le poids" },
-    { country: "Luxembourg", delay: "3 à 5 semaines", price: "Selon le poids" },
+    { country: "Belgique", delay: "3 à 5 semaines", price: "80 €" },
+    { country: "Luxembourg", delay: "3 à 5 semaines", price: "80 €" },
     { country: "Suisse", delay: "3 à 5 semaines", price: "Sur devis" },
-    { country: "Allemagne", delay: "3 à 5 semaines", price: "Selon le poids" },
+    { country: "Allemagne", delay: "3 à 5 semaines", price: "80 €" },
   ];
 
   const tips = [

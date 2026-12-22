@@ -134,6 +134,20 @@ export async function POST(request: NextRequest) {
   return NextResponse.json({ received: true });
 }
 
+/**
+ * Sépare les articles d'une commande en produits et frais de livraison.
+ * Les frais de port sont une ligne Stripe « Livraison — … » sans slug produit.
+ */
+function splitShippingItems(items: Array<Record<string, unknown>>) {
+  const isShipping = (item: Record<string, unknown>) =>
+    !item.product_slug && String(item.product_name || "").startsWith("Livraison");
+  const products = items.filter((item) => !isShipping(item));
+  const shippingCost = items
+    .filter(isShipping)
+    .reduce((sum, item) => sum + Number(item.total_price || 0), 0);
+  return { products, shippingCost };
+}
+
 async function handleCheckoutCompleted(
   session: Stripe.Checkout.Session
 ): Promise<Record<string, unknown>> {
@@ -222,6 +236,23 @@ async function handleCheckoutCompleted(
     return orderItem;
   });
   log("Order items:", JSON.stringify(orderItems));
+  const orderDiscount = (session.total_details?.amount_discount || 0) / 100;
+
+  // Lignes pour les emails : prix AVANT remise (amount_subtotal) — la remise est affichée à part.
+  // (Les order items enregistrés en base gardent amount_total, déjà remisé.)
+  const emailLineItems: Array<Record<string, unknown>> = lineItems.data.map((item) => {
+    const product = item.price?.product as Stripe.Product | string | null;
+    const productMeta = product && typeof product !== "string" ? product.metadata : {};
+    const qty = item.quantity || 1;
+    const subtotal = item.amount_subtotal || 0;
+    return {
+      product_name: item.description || "Produit",
+      product_slug: productMeta?.slug || "",
+      quantity: qty,
+      unit_price: subtotal / qty / 100,
+      total_price: subtotal / 100,
+    };
+  });
   steps.push("items_prepared");
 
   // Vérifier doublon
@@ -258,12 +289,14 @@ async function handleCheckoutCompleted(
           customerEmail,
           customerPhone: fullOrder.customer_phone || "",
           totalAmount: fullOrder.total_amount,
-          items: (fullOrder.items as Array<Record<string, unknown>>).map((item) => ({
+          items: splitShippingItems(fullOrder.items as Array<Record<string, unknown>>).products.map((item) => ({
             name: item.product_name as string,
             quantity: item.quantity as number,
             price: item.unit_price as number,
             imageUrl: "",
           })),
+          shippingCost: splitShippingItems(fullOrder.items as Array<Record<string, unknown>>).shippingCost,
+          // Prix en base déjà remisés : pas de ligne « Remise » pour ne pas la compter deux fois
           shippingAddress: [
             fullOrder.shipping_address,
             fullOrder.shipping_address_line2,
@@ -385,12 +418,14 @@ async function handleCheckoutCompleted(
       customerEmail,
       customerPhone: order.customer_phone || metadata.customer_phone || "",
       totalAmount: order.total_amount,
-      items: orderItems.map((item) => ({
+      items: splitShippingItems(emailLineItems).products.map((item) => ({
         name: item.product_name as string,
         quantity: item.quantity as number,
         price: item.unit_price as number,
         imageUrl: stripeImages[item.product_slug as string] || "",
       })),
+      shippingCost: splitShippingItems(emailLineItems).shippingCost,
+      discount: orderDiscount,
       shippingAddress: [
         metadata.shipping_address,
         metadata.shipping_address_line2,

@@ -18,7 +18,7 @@ export const revalidate = 120;
 // `title.absolute` évite que le gabarit du layout (« %s | Atelier LBF ») ajoute le nom une 2e fois.
 const HOME_TITLE = "Brasero plancha artisanal fabriqué en France | Atelier LBF"; // ≤ 60 caractères
 const HOME_DESCRIPTION =
-  "Braseros plancha fabriqués à la main en France : Coffy, Obélix, Morris et Fermier, de 50 à 100 cm. Livraison offerte dès 500 €, paiement en 3x."; // ≤ 155 caractères
+  "Braseros plancha fabriqués à la main en France : Coffy, Obélix, Morris et Fermier, de 50 à 100 cm. Livraison offerte en France dès 500 €, paiement en 3x."; // ≤ 155 caractères
 const HOME_OG_IMAGE = {
   url: "/og/accueil.jpg",
   width: 1200,
@@ -120,7 +120,7 @@ const HOME_FAQ = [
   {
     question: "Combien coûte la livraison ?",
     answer:
-      "La livraison est offerte dès 500 € d'achat en France métropolitaine, soit sur tous nos braseros. En dessous de 500 €, un forfait de 80 € s'applique. Livraison à domicile par transporteur, avec prise de rendez-vous par SMS.",
+      "La livraison est offerte dès 500 € d'achat en France métropolitaine, soit sur tous nos braseros. En dessous de 500 €, un forfait de 80 € s'applique. Pour la Belgique, le Luxembourg et l'Allemagne, la livraison est facturée 80 €. Livraison à domicile par transporteur, avec prise de rendez-vous par SMS.",
   },
   {
     question: "Puis-je payer en plusieurs fois ?",
@@ -292,7 +292,7 @@ export default async function HomePage() {
                   <span className="mx-2" aria-hidden="true">·</span>
                 </>
               )}
-              Livraison offerte dès 500&nbsp;€
+              Livraison offerte en France dès 500&nbsp;€
               <span className="mx-2" aria-hidden="true">·</span>
               Paiement en 3x avec Klarna
             </p>
@@ -698,7 +698,7 @@ export default async function HomePage() {
             Prêt à rallumer <span className="italic font-normal">le feu</span>&nbsp;?
           </h2>
           <p className="mt-5 text-base sm:text-lg text-white/75 leading-relaxed">
-            Fabriqué à la commande, garanti 2 ans, livraison offerte dès 500&nbsp;€ et paiement en 3x avec Klarna.
+            Fabriqué à la commande, garanti 2 ans, livraison offerte en France dès 500&nbsp;€ et paiement en 3x avec Klarna.
           </p>
           <div className="mt-10 flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
             <Link

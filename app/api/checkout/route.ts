@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getShippingCost } from '@/lib/shipping';
+import { getShippingCost, STRIPE_ALLOWED_COUNTRIES } from '@/lib/shipping';
 import { headers } from 'next/headers';
 import { stripe, hasStripeCredentials } from '@/lib/stripe';
 import { createClient } from '@/lib/supabase/server';
@@ -241,9 +241,11 @@ export async function POST(request: NextRequest) {
     // L'usage n'est comptabilisé qu'au paiement confirmé (webhook checkout.session.completed)
     let stripeCouponId: string | undefined;
     let couponCodeUsed: string | undefined;
-    // Livraison offerte dès FREE_SHIPPING_THRESHOLD € de produits (avant code promo) — voir lib/shipping.ts
+    // Livraison offerte dès FREE_SHIPPING_THRESHOLD € de produits (avant code promo),
+    // uniquement en France métropolitaine — voir lib/shipping.ts
     const productsSubtotal = lineItems.reduce((sum, li) => sum + (li.price_data.unit_amount * li.quantity), 0) / 100;
-    const SHIPPING_COST_CENTS = Math.round(getShippingCost(productsSubtotal) * 100);
+    const SHIPPING_COST_CENTS = Math.round(getShippingCost(productsSubtotal, customerInfo.country) * 100);
+    const freeShippingFrance = SHIPPING_COST_CENTS === 0;
     let shippingAmountCents = SHIPPING_COST_CENTS;
     if (couponCode && typeof couponCode === 'string') {
       const supabaseAdmin = getSupabaseAdminClient();
@@ -294,11 +296,21 @@ export async function POST(request: NextRequest) {
                 const reductionCents = Math.round((SHIPPING_COST_CENTS * coupon.discount_value) / 100);
                 shippingAmountCents = Math.max(0, SHIPPING_COST_CENTS - reductionCents);
               } else {
-                const stripeCoupon = await stripe.coupons.create(
+                // Remise calculée sur les PRODUITS uniquement (comme le panier), en montant fixe :
+                // un coupon Stripe s'appliquerait sinon aussi à la ligne livraison.
+                const productsCents = Math.round(productsSubtotal * 100);
+                const discountCents = Math.min(
+                  productsCents,
                   coupon.discount_type === 'percentage'
-                    ? { percent_off: coupon.discount_value, duration: 'once' }
-                    : { amount_off: Math.round(coupon.discount_value * 100), currency: 'eur', duration: 'once' }
+                    ? Math.round((productsCents * coupon.discount_value) / 100)
+                    : Math.round(coupon.discount_value * 100),
                 );
+                const stripeCoupon = await stripe.coupons.create({
+                  amount_off: discountCents,
+                  currency: 'eur',
+                  duration: 'once',
+                  name: `Code ${coupon.code}`,
+                });
                 stripeCouponId = stripeCoupon.id;
               }
               couponCodeUsed = coupon.code;
@@ -337,8 +349,9 @@ export async function POST(request: NextRequest) {
       cancel_url: `${origin}/commande/annulee`,
       customer_email: customerInfo.email,
       billing_address_collection: 'auto',
+      // Livraison offerte = France métropolitaine uniquement : Stripe n'accepte alors qu'une adresse en France
       shipping_address_collection: {
-        allowed_countries: ['FR', 'BE', 'DE', 'LU', 'CH'],
+        allowed_countries: freeShippingFrance ? ['FR'] : [...STRIPE_ALLOWED_COUNTRIES],
       },
       ...(stripeCouponId ? { discounts: [{ coupon: stripeCouponId }] } : {}),
       metadata: {

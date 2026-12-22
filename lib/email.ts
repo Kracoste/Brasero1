@@ -287,8 +287,6 @@ export function generateOrderConfirmationHTML(order: OrderEmailData): string {
   const subtotal = order.items.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const shippingCost = order.shippingCost ?? 0;
   const discount = order.discount ?? 0;
-  const tvaRate = 0.20;
-  const tvaAmount = order.totalAmount - (order.totalAmount / (1 + tvaRate));
 
   const itemsHTML = order.items
     .map(
@@ -398,7 +396,7 @@ export function generateOrderConfirmationHTML(order: OrderEmailData): string {
                 <td style="padding: 12px 0 6px; font-size: 20px; font-weight: 700; color: #1f2937; text-align: right; border-top: 2px solid #1f2937;">${order.totalAmount.toFixed(2).replace('.', ',')} €</td>
               </tr>
               <tr>
-                <td colspan="2" style="font-size: 13px; color: #6b7280; padding-top: 2px;">TVA : 20 % incluse (${tvaAmount.toFixed(2).replace('.', ',')} €)</td>
+                <td colspan="2" style="font-size: 13px; color: #6b7280; padding-top: 2px;">TVA non applicable, art. 293 B du CGI</td>
               </tr>
             </table>
           </td>
@@ -780,6 +778,7 @@ function generateAdminOrderNotificationHTML(order: OrderEmailData): string {
   <p><strong>Commande:</strong> #${safeOrderNumber}</p>
   <p><strong>Client:</strong> ${safeName} (${safeEmail})</p>
   <p><strong>Montant:</strong> ${order.totalAmount.toFixed(2)} €</p>
+  <p><strong>Livraison:</strong> ${(order.shippingCost ?? 0) > 0 ? `${(order.shippingCost ?? 0).toFixed(2)} €` : 'Offerte'}${(order.discount ?? 0) > 0 ? ` &nbsp;·&nbsp; <strong>Remise:</strong> -${(order.discount ?? 0).toFixed(2)} €` : ''}</p>
   
   <h3>Articles:</h3>
   <ul>${itemsHTML}</ul>

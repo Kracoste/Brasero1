@@ -105,7 +105,7 @@ export async function POST(request: NextRequest) {
 
     // Calculer la réduction
     // Frais de port réels de ce panier (0 si livraison déjà offerte) — voir lib/shipping.ts
-    const SHIPPING_COST = getShippingCost(total);
+    const SHIPPING_COST = getShippingCost(total, typeof body?.country === 'string' ? body.country : undefined);
     if (isShippingCoupon(coupon.discount_type) && SHIPPING_COST === 0) {
       return NextResponse.json(
         { valid: false, error: 'La livraison est déjà offerte pour cette commande' },

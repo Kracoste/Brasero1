@@ -109,7 +109,7 @@ export default function CheckoutPage() {
   const [paymentNotice, setPaymentNotice] = useState<string | null>(null);
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
   const [appliedCoupon, setAppliedCoupon] = useState<CouponData | null>(null);
-  const { baseShipping, shipping, productDiscount, total } = computeCartTotals(totalPrice, appliedCoupon);
+  const { baseShipping, shipping, productDiscount, total } = computeCartTotals(totalPrice, appliedCoupon, checkoutForm.country);
   const formatEuro = (value: number) => value.toFixed(2).replace('.', ',') + ' €';
   const [selectedAddressId, setSelectedAddressId] = useState<string | null>(null);
   const supabase = createClient();
@@ -590,9 +590,10 @@ export default function CheckoutPage() {
                           setCheckoutForm((prev) => ({ ...prev, country: event.target.value }))
                         }
                       >
-                        <option value="France">France</option>
-                        <option value="Allemagne">Allemagne</option>
+                        <option value="France">France métropolitaine</option>
                         <option value="Belgique">Belgique</option>
+                        <option value="Luxembourg">Luxembourg</option>
+                        <option value="Allemagne">Allemagne</option>
                       </select>
                     </label>
                   </div>
@@ -851,6 +852,7 @@ export default function CheckoutPage() {
               <PromoCodeInput
                 cartTotal={totalPrice}
                 email={checkoutForm.email}
+                country={checkoutForm.country}
                 onApply={(couponData) => setAppliedCoupon(couponData)}
                 onRemove={() => setAppliedCoupon(null)}
               />

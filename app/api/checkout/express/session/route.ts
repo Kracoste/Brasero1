@@ -4,7 +4,7 @@ import { stripe, hasStripeCredentials } from '@/lib/stripe';
 import { getSupabaseAdminClient } from '@/lib/supabase/admin';
 import { createClient } from '@/lib/supabase/server';
 import { checkRateLimit, getClientIP, RATE_LIMIT_PRESETS } from '@/lib/rate-limit';
-import { getShippingCost } from '@/lib/shipping';
+import { getShippingCost, STRIPE_ALLOWED_COUNTRIES } from '@/lib/shipping';
 
 type SessionBody = {
   productSlug: string;
@@ -89,8 +89,11 @@ export async function POST(request: NextRequest) {
         : `${origin}${firstImage.startsWith('/') ? '' : '/'}${firstImage}`
       : null;
 
-    // Livraison offerte dès le seuil (voir lib/shipping.ts)
-    const shippingCents = Math.round(getShippingCost(price * quantity) * 100);
+    // Le pays n'est connu qu'une fois sur la page Stripe : si la livraison est offerte (seuil
+    // atteint), on la réserve à la France métropolitaine en n'acceptant qu'une adresse en France.
+    // Les clients étrangers passent par le panier, où les frais de port s'appliquent.
+    const shippingCents = Math.round(getShippingCost(price * quantity, 'FR') * 100);
+    const freeShippingFrance = shippingCents === 0;
 
     const session = await stripe.checkout.sessions.create({
       // 'card' inclut Apple Pay / Google Pay sur la page Stripe Checkout
@@ -126,8 +129,18 @@ export async function POST(request: NextRequest) {
       cancel_url: `${origin}/produits/${productSlug}`,
       billing_address_collection: 'auto',
       shipping_address_collection: {
-        allowed_countries: ['FR', 'BE', 'DE', 'LU', 'CH'],
+        allowed_countries: freeShippingFrance ? ['FR'] : [...STRIPE_ALLOWED_COUNTRIES],
       },
+      ...(freeShippingFrance
+        ? {
+            custom_text: {
+              shipping_address: {
+                message:
+                  'Livraison offerte en France métropolitaine. Pour une livraison en Belgique, au Luxembourg ou en Allemagne, passez commande depuis le panier.',
+              },
+            },
+          }
+        : {}),
       phone_number_collection: { enabled: true },
       locale: 'fr',
       metadata: {
