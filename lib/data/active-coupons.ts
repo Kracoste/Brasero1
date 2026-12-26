@@ -1,4 +1,4 @@
-import { createClient } from '@/lib/supabase/server';
+import { getSupabaseAdminClient } from '@/lib/supabase/admin';
 
 export type ActiveCoupon = {
   code: string;
@@ -23,7 +23,9 @@ export type ProductCouponInfo = {
  * le prix des produits). Utilisé pour afficher le prix barré automatiquement.
  */
 export async function getActiveProductCoupons(): Promise<ActiveCoupon[]> {
-  const supabase = await createClient();
+  // Client service : la table coupons n'est pas lisible publiquement
+  const supabase = getSupabaseAdminClient();
+  if (!supabase) return [];
   const { data } = await supabase
     .from('coupons')
     .select('code, discount_type, discount_value, applicable_products, show_in_banner, expires_at, max_uses, current_uses')

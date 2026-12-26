@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getShippingCost, isShippingCoupon } from '@/lib/shipping';
-import { createClient } from '@/lib/supabase/server';
 import { getSupabaseAdminClient } from '@/lib/supabase/admin';
 import { checkRateLimit, getClientIP } from '@/lib/rate-limit';
 
@@ -40,7 +39,12 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const supabase = await createClient();
+    // Lecture via le client service : la table coupons n'est pas lisible publiquement
+    // (sinon n'importe qui pourrait lister tous les codes promo).
+    const supabase = getSupabaseAdminClient();
+    if (!supabase) {
+      return NextResponse.json({ valid: false, error: 'Service indisponible' }, { status: 503 });
+    }
 
     // Récupérer le coupon
     const { data: coupon, error } = await supabase

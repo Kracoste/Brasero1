@@ -1,9 +1,19 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 import { resend, FROM_EMAIL, ADMIN_EMAIL, escapeHtml } from '@/lib/email';
+import { checkRateLimit, getClientIP } from '@/lib/rate-limit';
 
 export async function POST(request: Request) {
   try {
+    // Anti-spam : chaque demande envoie un email à l'atelier
+    const clientIP = getClientIP(request.headers);
+    if (!checkRateLimit(`callback-${clientIP}`, 5, 10 * 60 * 1000)) {
+      return NextResponse.json(
+        { error: 'Trop de demandes envoyées. Réessayez dans quelques minutes.' },
+        { status: 429 }
+      );
+    }
+
     const { email, phone, context } = await request.json();
 
     if (!email || typeof email !== 'string' || !email.includes('@')) {

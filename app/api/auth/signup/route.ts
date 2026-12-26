@@ -2,12 +2,29 @@ import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 import { getSupabaseAdminClient } from '@/lib/supabase/admin';
 import { devError } from '@/lib/supabase/utils';
+import { checkRateLimit, getClientIP, RATE_LIMIT_PRESETS } from '@/lib/rate-limit';
 
 const MAX = 200;
 const str = (v: unknown) => (typeof v === 'string' ? v.trim().slice(0, MAX) : '');
 
+function safeSameOriginUrl(value: unknown, requestUrl: string): string | undefined {
+  if (typeof value !== 'string' || !value) return undefined;
+  try {
+    const target = new URL(value, requestUrl);
+    return target.origin === new URL(requestUrl).origin ? target.toString() : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export async function POST(request: Request) {
   try {
+    const clientIP = getClientIP(request.headers);
+    const { maxRequests, windowMs } = RATE_LIMIT_PRESETS.sensitive;
+    if (!checkRateLimit(`signup-${clientIP}`, maxRequests, windowMs)) {
+      return NextResponse.json({ error: 'Trop de tentatives, réessayez plus tard' }, { status: 429 });
+    }
+
     const body = await request.json();
     const email = str(body.email).toLowerCase();
     const password = typeof body.password === 'string' ? body.password : '';
@@ -21,7 +38,8 @@ export async function POST(request: Request) {
     const postal_code = str(body.postal_code);
     const city = str(body.city);
     const country = str(body.country) || 'France';
-    const emailRedirectTo = typeof body.emailRedirectTo === 'string' ? body.emailRedirectTo : undefined;
+    // Le lien de confirmation ne doit renvoyer que vers notre propre site (pas de redirection vers un site tiers)
+    const emailRedirectTo = safeSameOriginUrl(body.emailRedirectTo, request.url);
 
     if (!email || !password || !prenom || !nom || !address || !postal_code || !city) {
       return NextResponse.json({ error: 'Champs obligatoires manquants' }, { status: 400 });
