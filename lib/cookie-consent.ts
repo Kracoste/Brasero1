@@ -69,8 +69,9 @@ export function setConsent(choice: ConsentChoice) {
   } catch {
     // Navigation privée stricte : le choix vaut pour la page en cours
   }
+  // Nouvel accord (premier ou renouvelé) : on repart d'un identifiant neuf
+  if (choice === 'refused' || previous === null) clearTrackers();
   if (choice === 'refused') {
-    clearTrackers();
     // Un script déjà chargé ne s'arrête qu'au rechargement
     if (previous === 'accepted') {
       window.location.reload();

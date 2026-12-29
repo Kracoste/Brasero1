@@ -65,7 +65,7 @@ export default async function ConfidentialitePage() {
       icon: Eye,
       title: "Données de navigation",
       description: "Pages visitées, durée de visite, appareil utilisé.",
-      purpose: "Amélioration de l'expérience utilisateur et analyse statistique anonyme."
+      purpose: "Amélioration de l'expérience utilisateur et statistiques de visite, avec votre accord."
     },
     {
       icon: Cookie,
@@ -126,7 +126,7 @@ export default async function ConfidentialitePage() {
                 conformément au Règlement Général sur la Protection des Données (RGPD).
               </p>
               <p className="mt-4 text-sm text-slate-500">
-                Dernière mise à jour : Janvier 2026
+                Dernière mise à jour : Décembre 2026
               </p>
             </div>
           </div>
@@ -213,8 +213,8 @@ export default async function ConfidentialitePage() {
                   Consentement
                 </h3>
                 <p className="text-slate-600">
-                  Pour l'envoi de newsletters et communications marketing, nous recueillons votre consentement 
-                  explicite. Vous pouvez le retirer à tout moment.
+                  Pour l'envoi de newsletters et communications marketing, ainsi que pour la mesure d&apos;audience du site,
+                  nous recueillons votre consentement explicite. Vous pouvez le retirer à tout moment.
                 </p>
               </div>
 
@@ -224,7 +224,7 @@ export default async function ConfidentialitePage() {
                   Intérêt légitime
                 </h3>
                 <p className="text-slate-600">
-                  L'analyse statistique de la fréquentation du site et l'amélioration de nos services 
+                  L'amélioration de nos services et la sécurité du site 
                   reposent sur notre intérêt légitime, dans le respect de vos droits.
                 </p>
               </div>
