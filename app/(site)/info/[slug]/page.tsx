@@ -367,7 +367,7 @@ const createPages = (settings: SiteSettings): Record<string, PageConfig> => ({
         <div className="space-y-4">
           <div className="border-l-4 border-orange-500 pl-4">
             <p className="font-medium">Vos braseros sont-ils garantis ?</p>
-            <p className="text-gray-600 mt-1">Oui, tous nos braseros bénéficient d&apos;une garantie fabricant de 2 ans minimum.</p>
+            <p className="text-gray-600 mt-1">Oui, tous nos braseros bénéficient d&apos;une garantie fabricant de 2 ans.</p>
           </div>
           <div className="border-l-4 border-orange-500 pl-4">
             <p className="font-medium">Comment entretenir mon brasero ?</p>

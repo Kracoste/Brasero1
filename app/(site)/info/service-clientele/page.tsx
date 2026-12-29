@@ -426,7 +426,7 @@ export default async function ServiceClientelePage() {
               </div>
               <div className="text-center">
                 <div className="text-3xl font-bold text-[#0f172a]">2 ans</div>
-                <div className="text-sm text-slate-600">Garantie minimum</div>
+                <div className="text-sm text-slate-600">Garantie</div>
               </div>
             </div>
           </div>

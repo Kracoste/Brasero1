@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
   
   return {
     title: `Garantie brasero 2 ans | SAV réactif et fiable | ${settings.storeName}`,
-    description: `Tous nos braseros sont garantis 2 ans minimum. SAV réactif, pièces détachées disponibles, assistance téléphonique. Achetez en toute confiance chez ${settings.storeName}.`,
+    description: `Tous nos braseros sont garantis 2 ans. SAV réactif, pièces détachées disponibles, assistance téléphonique. Achetez en toute confiance chez ${settings.storeName}.`,
     keywords: [
       "garantie brasero 2 ans",
       "SAV brasero",
@@ -34,7 +34,7 @@ export async function generateMetadata(): Promise<Metadata> {
     ],
     openGraph: {
       title: `Garantie 2 ans | SAV réactif | ${settings.storeName}`,
-      description: `Achetez en toute confiance avec notre garantie fabricant de 2 ans minimum.`,
+      description: `Achetez en toute confiance avec notre garantie fabricant de 2 ans.`,
       type: "website",
       locale: "fr_FR",
       images: [{
@@ -110,7 +110,7 @@ export default async function GarantiePage() {
               "name": settings.storeName
             },
             "areaServed": "FR",
-            "warranty": "2 ans minimum"
+            "warranty": "2 ans"
           })
         }}
       />
@@ -128,10 +128,10 @@ export default async function GarantiePage() {
               </span>
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold text-slate-900 leading-tight">
-              Garantie <span className="text-[#475569]">2 ans minimum</span>
+              Garantie <span className="text-[#475569]">2 ans</span>
             </h1>
             <p className="mt-6 text-xl text-slate-600 leading-relaxed">
-              Achetez en toute confiance. Tous nos braseros sont garantis 2 ans minimum avec un service 
+              Achetez en toute confiance. Tous nos braseros sont garantis 2 ans avec un service 
               après-vente réactif et des pièces détachées disponibles.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
