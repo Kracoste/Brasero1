@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { Geist, Space_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import Script from "next/script";
 import "@/styles/globals.css";
 
 import { getSiteSettings } from "@/lib/site-settings";
 import { SiteSettingsProvider } from "@/components/SiteSettingsProvider";
+import { CookieConsent } from "@/components/CookieConsent";
 import { ActiveCouponsProvider } from "@/lib/active-coupons-context";
 import { generateOrganizationSchema, generateWebSiteSchema } from "@/lib/seo/schemas";
 
@@ -94,25 +94,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <head>
         <link rel="preconnect" href="https://kxztmjqxsskvbqcohtgj.supabase.co" />
         <link rel="dns-prefetch" href="https://kxztmjqxsskvbqcohtgj.supabase.co" />
-        {/* Google Tag Manager - deferred to not block main thread */}
-        <Script id="gtm-head" strategy="lazyOnload">{`
-          (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-W8ZKW7WD');
-        `}</Script>
       </head>
       <body suppressHydrationWarning className={`${geistSans.variable} ${displayFont.variable} antialiased`}>
-        {/* Google Tag Manager (noscript) */}
-        <noscript>
-          <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-W8ZKW7WD"
-            height="0"
-            width="0"
-            style={{ display: 'none', visibility: 'hidden' }}
-          />
-        </noscript>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
@@ -124,6 +107,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <SiteSettingsProvider value={settings}>
           <ActiveCouponsProvider>
             {children}
+            <CookieConsent />
             <Analytics />
             <SpeedInsights />
           </ActiveCouponsProvider>

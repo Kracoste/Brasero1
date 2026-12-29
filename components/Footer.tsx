@@ -4,6 +4,7 @@ import { Shield, Truck, RotateCcw, Lock } from "lucide-react";
 
 import { Container } from "@/components/Container";
 import NewsletterSignup from "@/components/NewsletterSignup";
+import { ManageCookiesButton } from "@/components/CookieConsent";
 
 const serviceLinks = [
   { href: "/info/service-clientele", label: "Service à la clientèle" },
@@ -187,6 +188,7 @@ export const Footer = ({ storeName, atelierCity }: FooterProps) => {
       <div className="border-t border-gray-200 py-3 sm:py-4 text-center text-xs text-gray-600">
         © {new Date().getFullYear()} {storeName} — Fabriqué à {atelierCity} (79)
         <span className="block mt-1 text-[11px] text-gray-500">TVA non applicable, art. 293 B du CGI</span>
+        <ManageCookiesButton className="mt-1 py-1 text-xs text-gray-600 underline transition hover:text-gray-900" />
       </div>
     </footer>
   );

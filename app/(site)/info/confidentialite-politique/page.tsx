@@ -1,3 +1,4 @@
+import { ManageCookiesButton } from "@/components/CookieConsent";
 import { Metadata } from "next";
 import Link from "next/link";
 import { getSiteSettings } from "@/lib/site-settings";
@@ -314,7 +315,7 @@ export default async function ConfidentialitePage() {
         </section>
 
         {/* Cookies */}
-        <section className="py-16 sm:py-24">
+        <section id="cookies" className="py-16 sm:py-24">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 mb-8 text-center">
               Politique des cookies
@@ -339,8 +340,10 @@ export default async function ConfidentialitePage() {
                   Cookies analytiques
                 </h3>
                 <p className="text-slate-600 mb-2">
-                  Nous utilisons Google Analytics pour comprendre comment les visiteurs utilisent notre site. 
-                  Ces données sont anonymisées.
+                  Avec votre accord uniquement, nous utilisons Google Analytics et notre propre outil de statistiques
+                  pour comprendre comment les visiteurs utilisent notre site : pages vues, produits consultés, ajouts au
+                  panier et achats. Notre outil attribue un identifiant à votre navigateur ; si vous êtes connecté, vos
+                  visites peuvent être liées à votre compte. Si vous refusez, rien de tout cela n&apos;est activé.
                 </p>
                 <p className="text-sm text-slate-500">Durée : 13 mois maximum</p>
               </div>
@@ -359,7 +362,8 @@ export default async function ConfidentialitePage() {
             </div>
 
             <p className="mt-8 text-center text-slate-600">
-              Vous pouvez gérer vos préférences de cookies à tout moment via les paramètres de votre navigateur.
+              Votre choix est conservé 6 mois. Vous pouvez le modifier à tout moment :{' '}
+              <ManageCookiesButton className="font-semibold text-slate-900 underline" />
             </p>
           </div>
         </section>

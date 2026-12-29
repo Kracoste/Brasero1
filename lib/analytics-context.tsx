@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useState, useCallback, useRef, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 import { useAuth } from './auth-context';
+import { useConsent } from './cookie-consent';
 
 // Types
 type ConversionEventType = 'product_view' | 'add_to_cart' | 'remove_from_cart' | 'checkout_start' | 'purchase';
@@ -179,6 +180,7 @@ const toItem = (product: ProductData, quantity = 1) => ({
 export function AnalyticsProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const { user, isAdmin } = useAuth();
+  const hasConsent = useConsent() === 'accepted';
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [visitorId, setVisitorId] = useState<string | null>(null);
   const lastTrackedPath = useRef<string>('');
@@ -189,6 +191,8 @@ export function AnalyticsProvider({ children }: { children: ReactNode }) {
   // NE PAS TRACKER les bots et admins
   // ============================================
   const shouldTrack = useCallback(() => {
+    // Pas de mesure sans l'accord du visiteur
+    if (!hasConsent) return false;
     // Ne pas tracker les bots
     if (isBot()) return false;
     // Ne pas tracker les admins
@@ -196,12 +200,12 @@ export function AnalyticsProvider({ children }: { children: ReactNode }) {
     // Ne pas tracker les pages admin
     if (pathname?.startsWith('/admin')) return false;
     return true;
-  }, [isAdmin, pathname]);
+  }, [hasConsent, isAdmin, pathname]);
 
   // Initialiser le visitor ID au montage
   useEffect(() => {
-    // Skip si bot détecté
-    if (isBot()) return;
+    // Skip si pas d'accord ou bot détecté
+    if (!hasConsent || isBot()) return;
     
     const id = getOrCreateVisitorId();
     setVisitorId(id);
@@ -215,7 +219,7 @@ export function AnalyticsProvider({ children }: { children: ReactNode }) {
         setSessionId(storedSession.id);
       }
     }
-  }, []);
+  }, [hasConsent]);
 
   // ============================================
   // HEARTBEAT pour mesurer la durée réelle
