@@ -78,7 +78,7 @@ export default async function QualitePage() {
       icon: Award,
       value: "2 ans",
       title: "Garantie fabricant",
-      description: "Tous nos braseros sont garantis 2 ans minimum contre tout défaut de fabrication. Certains modèles bénéficient d'une garantie étendue jusqu'à 5 ans."
+      description: "Tous nos braseros sont garantis 2 ans contre tout défaut de fabrication."
     },
     {
       icon: Shield,

@@ -56,8 +56,8 @@ export default async function GarantiePage() {
   const coverages = [
     {
       icon: Shield,
-      title: "Garantie fabricant 2 ans minimum",
-      description: "Tous nos braseros sont couverts par une garantie fabricant de 2 ans à partir de la date d'achat. Certains modèles premium bénéficient même de 5 ans de garantie."
+      title: "Garantie fabricant 2 ans",
+      description: "Tous nos braseros sont couverts par une garantie fabricant de 2 ans à partir de la date d'achat."
     },
     {
       icon: Wrench,
@@ -204,11 +204,11 @@ export default async function GarantiePage() {
                 <tbody>
                   <tr className="border-b border-slate-200">
                     <td className="px-6 py-4 text-slate-900">Braseros acier corten</td>
-                    <td className="px-6 py-4 text-center text-[#475569] font-semibold">5 ans</td>
+                    <td className="px-6 py-4 text-center text-[#475569] font-semibold">2 ans</td>
                   </tr>
                   <tr className="border-b border-slate-200">
                     <td className="px-6 py-4 text-slate-900">Braseros acier noir peint</td>
-                    <td className="px-6 py-4 text-center text-[#475569] font-semibold">3 ans</td>
+                    <td className="px-6 py-4 text-center text-[#475569] font-semibold">2 ans</td>
                   </tr>
                   <tr className="border-b border-slate-200">
                     <td className="px-6 py-4 text-slate-900">Planchas et grilles</td>

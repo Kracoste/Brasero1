@@ -83,7 +83,7 @@ Ce qui distingue Le Morris de tous les autres braseros Atelier LBF, c'est sa con
 
 Avec ses ${weight} kg, Le Morris ${diameter}cm est conçu pour rester dehors toute l'année. Son acier traité résiste aux intempéries, et la ${plancha === "inox" ? "plancha inox" : "plancha acier carbone"} ne rouille pas. ${plancha === "inox" ? "L'inox est la finition recommandée pour une utilisation intensive ou en zone côtière." : "L'acier carbone culotté est la référence des cuisiniers au brasero."}
 
-Capacité 10 à 12 personnes. Pièce d'exception assemblée à l'unité dans notre atelier de Moncoutant — chaque Morris est numéroté et signé. Livraison hayon obligatoire (poids ${weight} kg). Garantie 2 ans étendue à 5 ans sur la structure soudée.`;
+Capacité 10 à 12 personnes. Pièce d'exception assemblée à l'unité dans notre atelier de Moncoutant — chaque Morris est numéroté et signé. Livraison hayon obligatoire (poids ${weight} kg). Garantie 2 ans.`;
 }
 
 function descFermier(product: Product): string {
@@ -530,7 +530,7 @@ function descFendeur(product: Product): string {
 
 Le principe est simple : posez votre bûche sur le coin en acier, frappez avec un maillet et la bûche se fend net. Pas de geste de balancier risqué, pas de lame qui dévie sur un nœud. Les deux mains restent toujours en position sécurisée. C'est l'outil recommandé pour tous ceux qui préparent régulièrement leur bois (chêne, hêtre, charme) pour alimenter leur brasero — particulièrement adapté aux personnes âgées, aux enfants accompagnés, et à ceux qui ont mal au dos avec une hache classique.
 
-À ${price} €, le ${product.name} pèse ${weight} kg : assez lourd pour rester stable au sol pendant la frappe, assez léger pour être déplacé d'une main vers la réserve de bois. Forgé en acier ${product.material} traité, il est garanti à vie contre la déformation du coin de fendage. Livré prêt à l'emploi avec consignes de sécurité, expédié sous 5 à 10 jours ouvrés. Garantie fabricant 2 ans.`;
+À ${price} €, le ${product.name} pèse ${weight} kg : assez lourd pour rester stable au sol pendant la frappe, assez léger pour être déplacé d'une main vers la réserve de bois. Forgé en acier ${product.material} traité, il est garanti 2 ans. Livré prêt à l'emploi avec consignes de sécurité, expédié sous 5 à 10 jours ouvrés. Garantie fabricant 2 ans.`;
 }
 
 function descAccessoire(product: Product): string {
