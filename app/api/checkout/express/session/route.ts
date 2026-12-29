@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { resolveConfigVariantPrice } from '@/lib/config-variant';
 import { headers } from 'next/headers';
 import { stripe, hasStripeCredentials } from '@/lib/stripe';
 import { getSupabaseAdminClient } from '@/lib/supabase/admin';
@@ -54,7 +55,7 @@ export async function POST(request: NextRequest) {
 
     const { data: product, error } = await productClient
       .from('products')
-      .select('slug, name, price, images, variants')
+      .select('slug, name, price, diameter, images, variants, configurations')
       .eq('slug', productSlug)
       .single();
 
@@ -73,6 +74,18 @@ export async function POST(request: NextRequest) {
         price = variant.price;
         itemName = `${itemName} — ${variantLabel}`;
       }
+    }
+
+    if (product.configurations && Object.keys(product.configurations).length > 0) {
+      // Sans version reconnue, on refuse plutôt que de facturer un mauvais prix
+      const configPrice = variantLabel
+        ? resolveConfigVariantPrice(product.configurations, variantLabel, price, product.diameter)
+        : null;
+      if (configPrice === null) {
+        return NextResponse.json({ error: 'Version introuvable, veuillez rafraîchir la page.' }, { status: 400 });
+      }
+      price = configPrice;
+      itemName = `${product.name} — ${variantLabel}`;
     }
 
     if (!Number.isFinite(price) || price <= 0) {

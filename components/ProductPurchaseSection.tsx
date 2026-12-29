@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useCallback, useEffect, useMemo } from 'react';
+import { configVariantLabel } from '@/lib/config-variant';
 import { CompatibleAccessories } from '@/components/CompatibleAccessories';
 import { CustomizationSelector, type FacesCustomization } from '@/components/CustomizationSelector';
 import { AddToCartButton } from '@/components/AddToCartButton';
@@ -279,13 +280,19 @@ export function ProductPurchaseSection({ product, compatibleAccessorySlugs, prel
     price: activePrice + customizationSupplement,
   }), [product, activePrice, customizationSupplement]);
 
+  // Version choisie (finition, plancha, diamètre) : le serveur s'en sert pour retrouver le prix
+  const versionLabel = matchedVariant?.label
+    ?? (hasConfigurations && selectedFinish && selectedPlancha && selectedDiameter
+      ? configVariantLabel(selectedFinish, selectedPlancha, selectedDiameter)
+      : undefined);
+
   // Construire le label de la variante pour le panier (inclut la personnalisation)
   const variantLabel = useMemo(() => {
     const parts: string[] = [];
-    if (matchedVariant) parts.push(matchedVariant.label);
+    if (versionLabel) parts.push(versionLabel);
     if (customizationFaces) parts.push('Découpe laser personnalisée');
     return parts.length > 0 ? parts.join(' — ') : undefined;
-  }, [matchedVariant, customizationFaces]);
+  }, [versionLabel, customizationFaces]);
 
   return (
     <div className="space-y-4">
@@ -527,7 +534,7 @@ export function ProductPurchaseSection({ product, compatibleAccessorySlugs, prel
         {!customizationFaces && (
           <ExpressPayment
             product={productWithVariantPrice}
-            variantLabel={matchedVariant?.label}
+            variantLabel={versionLabel}
             disabled={showSelectors && !isSelectionValid}
           />
         )}

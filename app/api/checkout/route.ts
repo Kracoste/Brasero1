@@ -6,6 +6,7 @@ import { createClient } from '@/lib/supabase/server';
 import { getSupabaseAdminClient } from '@/lib/supabase/admin';
 import { checkRateLimit, getClientIP, RATE_LIMIT_PRESETS } from '@/lib/rate-limit';
 import { isValidEmail } from '@/lib/validation';
+import { resolveConfigVariantPrice } from '@/lib/config-variant';
 
 
 type CartItem = {
@@ -123,7 +124,7 @@ export async function POST(request: NextRequest) {
     const productClient = getSupabaseAdminClient() ?? supabase;
     const { data: products, error: productsError } = await productClient
       .from('products')
-      .select('slug, name, price, images, variants, customization')
+      .select('slug, name, price, diameter, images, variants, configurations, customization')
       .in('slug', productSlugs);
 
     if (productsError) {
@@ -175,6 +176,10 @@ export async function POST(request: NextRequest) {
         if (variant && typeof variant.price === 'number' && variant.price > 0) {
           price = variant.price;
         }
+      }
+      if (pureVariantLabel && product?.configurations) {
+        const configPrice = resolveConfigVariantPrice(product.configurations, pureVariantLabel, price, product.diameter);
+        if (configPrice !== null) price = configPrice;
       }
 
       // Ajouter le supplément de personnalisation (vérifié côté serveur)
