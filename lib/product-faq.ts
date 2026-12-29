@@ -95,7 +95,7 @@ const FAQ_ACIER_CORTEN: FAQItem[] = [
   {
     question: "L'acier Corten rouille-t-il jusqu'à se percer ?",
     answer:
-      "Non, c'est la grande différence avec l'acier ordinaire. L'acier Corten forme une couche d'oxyde protectrice auto-cicatrisante de quelques dixièmes de millimètre. Cette couche stoppe naturellement la progression de la corrosion. Avec une épaisseur de 3 à 5 mm sur nos braséros, la durée de vie se compte en plusieurs décennies, même en extérieur permanent.",
+      "Non, c'est la grande différence avec l'acier ordinaire. L'acier Corten forme une couche d'oxyde protectrice auto-cicatrisante de quelques dixièmes de millimètre. Cette couche stoppe naturellement la progression de la corrosion. Avec une épaisseur de 2 mm minimum sur nos braséros, la durée de vie se compte en plusieurs décennies, même en extérieur permanent.",
   },
   {
     question: "La patine du Corten tache-t-elle le sol ?",
