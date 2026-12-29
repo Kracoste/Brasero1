@@ -12,7 +12,7 @@ import { getAllPublishedRecipes, RECIPE_CATEGORIES } from "@/lib/data/recipes";
 export const revalidate = 120;
 
 export const metadata: Metadata = {
-  title: "Recettes au brasero plancha : viandes, poissons, légumes | Atelier LBF",
+  title: "Recettes au brasero plancha : viandes, poissons, légumes",
   description:
     "Découvrez nos recettes testées au brasero plancha : côte de bœuf, magret, bar grillé, Saint-Jacques, légumes rôtis. Temps de cuisson, marinades et astuces d'atelier.",
   keywords: [

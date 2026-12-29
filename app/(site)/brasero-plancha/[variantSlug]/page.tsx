@@ -20,6 +20,7 @@ import {
   generateBreadcrumbSchema,
   generateFAQSchema,
 } from "@/lib/seo/schemas";
+import { brandedTitle } from "@/lib/seo/page-title";
 import { getReviewStats } from "@/lib/data/reviews";
 import { getReviewStatsBatch } from "@/lib/data/reviews-batch";
 
@@ -76,7 +77,7 @@ export async function generateMetadata({ params }: VariantPageProps): Promise<Me
     : product.images;
 
   return {
-    title,
+    title: brandedTitle(title),
     description,
     openGraph: {
       title,

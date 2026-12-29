@@ -163,7 +163,7 @@ export function ProductConfigurator({
                 Référence&nbsp;: <span className="font-mono text-slate-900">{reference}</span>
               </span>
               <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
-                En stock
+                Fabriqué à la commande
               </span>
             </div>
           </div>

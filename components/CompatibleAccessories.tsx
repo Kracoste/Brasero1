@@ -165,7 +165,7 @@ export function CompatibleAccessories({
   // Adapter le titre selon le type de produit
   const sectionTitle = productCategory === 'accessoire' 
     ? 'Produits compatibles' 
-    : 'Les gens ont aussi acheté';
+    : 'Complétez votre installation';
 
   return (
     <div className="border border-slate-300 rounded-lg my-6">

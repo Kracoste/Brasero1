@@ -9,6 +9,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { Section } from "@/components/Section";
 import { generateBreadcrumbSchema, generateRecipeSchema } from "@/lib/seo/schemas";
 import { getRecipe, getAllPublishedRecipes, RECIPE_CATEGORIES } from "@/lib/data/recipes";
+import { brandedTitle } from "@/lib/seo/page-title";
 import { getProduct } from "@/lib/data/products";
 import { pickProductSlugForRecipe } from "@/lib/blog/product-matcher";
 
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: RecipePageProps): Promise<Met
     `Recette ${recipe.title.toLowerCase()} au brasero plancha : ${recipe.prep_time_minutes + recipe.cook_time_minutes} min, ${recipe.servings} personnes. Ingrédients, étapes, astuces de l'atelier LBF.`;
 
   return {
-    title,
+    title: brandedTitle(title),
     description,
     keywords: recipe.keywords,
     openGraph: {
@@ -195,6 +196,29 @@ export default async function RecipePage({ params }: RecipePageProps) {
           </div>
         </div>
 
+        {relatedProduct && (
+          <div className="rounded-2xl bg-gradient-to-br from-[#0f172a] to-[#6d3610] p-8 text-white space-y-3">
+            <p className="text-sm uppercase tracking-wide opacity-80">Cette recette au feu de bois</p>
+            <h2 className="font-display text-2xl font-semibold">{relatedProduct.name}</h2>
+            <p className="text-sm opacity-90">
+              Fabriqué à la main dans les Deux-Sèvres — {relatedProduct.price.toLocaleString("fr-FR")} €
+              {relatedProduct.price >= 500 ? ", livraison offerte en France métropolitaine" : ""}.
+            </p>
+            <Link
+              href={`/produits/${relatedProduct.slug}`}
+              className="inline-flex items-center gap-2 bg-white text-[#0f172a] px-5 py-2.5 rounded-lg font-semibold text-sm hover:bg-slate-100 transition-colors"
+            >
+              Voir ce brasero
+            </Link>
+            <p className="text-sm opacity-90">
+              Déjà équipé ?{" "}
+              <Link href="/produits/kit-d-ustensiles" className="underline underline-offset-4">
+                Voir le kit d&apos;ustensiles
+              </Link>
+            </p>
+          </div>
+        )}
+
         {recipe.tips && (
           <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6 space-y-2">
             <h2 className="font-display text-lg font-semibold text-slate-900">Les astuces de l&apos;atelier</h2>
@@ -202,19 +226,6 @@ export default async function RecipePage({ params }: RecipePageProps) {
           </div>
         )}
 
-        {relatedProduct && (
-          <div className="rounded-2xl bg-gradient-to-br from-[#0f172a] to-[#6d3610] p-8 text-white space-y-3">
-            <p className="text-sm uppercase tracking-wide opacity-80">Pour réussir cette recette</p>
-            <h2 className="font-display text-2xl font-semibold">{relatedProduct.name}</h2>
-            <p className="text-sm opacity-90">{relatedProduct.shortDescription}</p>
-            <Link
-              href={`/produits/${relatedProduct.slug}`}
-              className="inline-flex items-center gap-2 bg-white text-[#0f172a] px-5 py-2.5 rounded-lg font-semibold text-sm hover:bg-slate-100 transition-colors"
-            >
-              Voir ce produit
-            </Link>
-          </div>
-        )}
       </Container>
     </Section>
   );

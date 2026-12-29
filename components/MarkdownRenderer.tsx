@@ -86,7 +86,7 @@ function renderInline(text: string, keyPrefix: string = ""): React.ReactNode {
     if (token.startsWith("**")) {
       out.push(
         <strong key={`${keyPrefix}-b-${i++}`} className="font-semibold text-slate-900">
-          {token.slice(2, -2)}
+          {renderInline(token.slice(2, -2), `${keyPrefix}-b${i}`)}
         </strong>
       );
     } else if (token.startsWith("*")) {

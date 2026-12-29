@@ -160,6 +160,22 @@ function storeSession(id: string) {
   }));
 }
 
+// Événements e-commerce GA4, lus par Google Tag Manager
+function pushEcommerce(event: string, ecommerce: Record<string, unknown>) {
+  if (typeof window === 'undefined') return;
+  const w = window as Window & { dataLayer?: Record<string, unknown>[] };
+  w.dataLayer = w.dataLayer || [];
+  w.dataLayer.push({ ecommerce: null });
+  w.dataLayer.push({ event, ecommerce: { currency: 'EUR', ...ecommerce } });
+}
+
+const toItem = (product: ProductData, quantity = 1) => ({
+  item_id: product.slug,
+  item_name: product.name,
+  price: product.price,
+  quantity,
+});
+
 export function AnalyticsProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const { user, isAdmin } = useAuth();
@@ -336,14 +352,16 @@ export function AnalyticsProvider({ children }: { children: ReactNode }) {
 
   // Méthodes de tracking exposées
   const trackProductView = useCallback((product: ProductData) => {
+    if (sessionId && shouldTrack()) pushEcommerce('view_item', { value: product.price, items: [toItem(product)] });
     sendConversionEvent('product_view', {
       productSlug: product.slug,
       productName: product.name,
       productPrice: product.price,
     });
-  }, [sendConversionEvent]);
+  }, [sendConversionEvent, shouldTrack, sessionId]);
 
   const trackAddToCart = useCallback((product: ProductData, quantity = 1, cart?: CartData) => {
+    if (shouldTrack()) pushEcommerce('add_to_cart', { value: product.price * quantity, items: [toItem(product, quantity)] });
     sendConversionEvent('add_to_cart', {
       productSlug: product.slug,
       productName: product.name,
@@ -352,7 +370,7 @@ export function AnalyticsProvider({ children }: { children: ReactNode }) {
       cartTotal: cart?.total,
       cartItemsCount: cart?.itemsCount,
     });
-  }, [sendConversionEvent]);
+  }, [sendConversionEvent, shouldTrack]);
 
   const trackRemoveFromCart = useCallback((product: ProductData, quantity = 1, cart?: CartData) => {
     sendConversionEvent('remove_from_cart', {
@@ -373,12 +391,13 @@ export function AnalyticsProvider({ children }: { children: ReactNode }) {
   }, [sendConversionEvent]);
 
   const trackPurchase = useCallback((order: OrderData) => {
+    if (shouldTrack()) pushEcommerce('purchase', { transaction_id: order.orderId, value: order.total });
     sendConversionEvent('purchase', {
       orderId: order.orderId,
       orderTotal: order.total,
       orderItemsCount: order.itemsCount,
     });
-  }, [sendConversionEvent]);
+  }, [sendConversionEvent, shouldTrack]);
 
   return (
     <AnalyticsContext.Provider value={{

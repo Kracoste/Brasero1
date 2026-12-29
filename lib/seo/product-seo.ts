@@ -97,7 +97,7 @@ Sa conception double-zone — plancha inox de ${diameter} cm entourant une grill
 
 Le corten du socle contraste avec l'inox brillant de la plancha : Le Fermier est autant un objet décoratif qu'un outil de cuisson. Il s'intègre parfaitement dans les jardins avec des matériaux naturels (bois, pierre, terre cuite) et apporte une chaleur visuelle unique dès que la patine commence à prendre — généralement après la première pluie.
 
-À ${price} €, Le Fermier est le seul brasero corten de la gamme Atelier LBF. Capacité 10 à 12 personnes. Poids : ${weight} kg. Dimensions : Ø${diameter} cm. Découpé, plié et soudé dans notre atelier des Deux-Sèvres, livré sur palette protégée pour préserver la patine en formation. Garantie structure 2 ans (la patine corten n'est pas un défaut couvert mais un atout durable).`;
+À ${price} €, Le Fermier est conçu pour 6 à 8 personnes, pour une hauteur de 93 cm. Poids : ${weight} kg. Dimensions : Ø${diameter} cm. Découpé, plié et soudé dans notre atelier des Deux-Sèvres, livré sur palette protégée pour préserver la patine en formation. Garantie structure 2 ans (la patine corten n'est pas un défaut couvert mais un atout durable).`;
 }
 
 function descGenericBrasero(product: Product): string {
@@ -269,7 +269,7 @@ function faqFermier(product: Product): Array<{ question: string; answer: string 
     },
     {
       question: `Combien de personnes peut accueillir Le Fermier ?`,
-      answer: `Le Fermier ${diameter}cm est conçu pour 10 à 12 personnes. Sa double-zone de cuisson (plancha inox extérieure + grille centrale) permet de cuire viandes, poissons et légumes simultanément pour toute la tablée. C'est le brasero corten idéal pour les grandes réunions de famille ou les repas entre amis dans un grand jardin.`,
+      answer: `Le Fermier ${diameter}cm est conçu pour 6 à 8 personnes. Sa double-zone de cuisson (plancha inox extérieure + grille centrale) permet de cuire viandes, poissons et légumes simultanément pour toute la tablée. Un format adapté aux repas en famille ou entre amis.`,
     },
     {
       question: `Le Fermier est-il livré assemblé ?`,
@@ -614,7 +614,7 @@ export function generateProductMetaTitle(product: Product): string {
       case "morris":
         return `Brasero Le Morris${diameter} | Haut de gamme, double zone cuisson | Atelier LBF — ${price}€`;
       case "fermier":
-        return `Brasero Le Fermier | Acier corten, plancha inox | Sans entretien | Atelier LBF — ${price}€`;
+        return `Le Fermier : brasero corten${diameter}, plancha et grille`;
       default:
         return `${product.name} | Brasero plancha artisanal${diameter} | Atelier LBF — ${price}€`;
     }
@@ -654,7 +654,7 @@ export function generateProductMetaDescription(product: Product): string {
         desc = `Brasero Le Morris${diameter} : double zone cuisson (plancha + grille simultané), plancha ${plancha} 10mm. ${guests} pers. Atelier LBF. ${price}€.`;
         break;
       case "fermier":
-        desc = `Brasero Le Fermier${diameter} : acier corten sans entretien, plancha inox 8mm. ${guests} pers. Unique dans la gamme. Manufacturé en France. ${price}€.`;
+        desc = `Brasero plancha en acier corten fabriqué en France. Plancha inox 80 cm, grille centrale, range-bûches intégré, pour 6 à 8 convives. ${price} €.`;
         break;
       default:
         desc = `${product.name}${diameter} : brasero plancha artisanal, fabriqué à la main en France. ${guests} pers. ${price}€ livraison incluse. Garantie 2 ans.`;

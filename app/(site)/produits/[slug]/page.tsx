@@ -18,6 +18,7 @@ import {
   generateProductMetaTitle,
   generateProductMetaDescription,
 } from "@/lib/seo/product-seo";
+import { brandedTitle } from "@/lib/seo/page-title";
 import { getReviewStats } from "@/lib/data/reviews";
 import { getReviewStatsBatch } from "@/lib/data/reviews-batch";
 import { getBlogPostsForProduct, getAllBlogPosts } from "@/lib/data/blog";
@@ -41,7 +42,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   const description = generateProductMetaDescription(product);
 
   return {
-    title,
+    title: brandedTitle(title),
     description,
     keywords: seo.keywords,
     openGraph: {
@@ -116,9 +117,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
       <JsonLd data={faqSchema} />
       <Section className="pt-4 sm:pt-6 lg:pt-10">
         <Container className="max-w-6xl px-3 sm:px-4 lg:px-6">
-          {/* SEO-09 : H1 sr-only rendu côté serveur (SSR) pour que Google indexe le titre
-              même si le H1 visible est dans le Client Component VariantConfiguratorWrapper */}
-          <h1 className="sr-only">{product.name}</h1>
           {/* SEO-11 : Breadcrumb HTML visible pour la navigation et le SEO */}
           <nav aria-label="Fil d'Ariane" className="px-4 sm:px-6 lg:px-8 py-2 text-sm text-gray-500">
             <ol className="flex items-center gap-1 flex-wrap">

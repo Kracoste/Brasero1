@@ -17,7 +17,7 @@ const CATEGORY_LABELS: Record<string, string> = {
 };
 
 export const metadata: Metadata = {
-  title: "Blog brasero plancha | Guides, conseils et astuces | Atelier LBF",
+  title: "Blog brasero plancha | Guides, conseils et astuces",
   description:
     "Guides d'achat, conseils d'entretien, techniques de cuisson et comparatifs pour choisir et utiliser votre brasero plancha. Manufacture française.",
   keywords: [
