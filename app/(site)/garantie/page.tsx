@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
   
   return {
-    title: `Garantie brasero 2 ans | SAV réactif et fiable | ${settings.storeName}`,
+    title: `Garantie brasero 2 ans | SAV réactif et fiable`,
     description: `Tous nos braseros sont garantis 2 ans. SAV réactif, pièces détachées disponibles, assistance téléphonique. Achetez en toute confiance chez ${settings.storeName}.`,
     keywords: [
       "garantie brasero 2 ans",

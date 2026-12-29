@@ -44,10 +44,10 @@ function descObelix(product: Product): string {
   const diameter = product.diameter ?? 80;
   const price = product.price;
   const plancha = detectPlanchaType(product);
-  const weight = product.weight ?? (diameter >= 100 ? 115 : diameter >= 80 ? 84 : 62);
+  const weight = product.weight ?? (diameter >= 100 ? 115 : diameter >= 80 ? 96 : 67);
   const guests = diameter >= 100 ? "10 à 12" : diameter >= 80 ? "6 à 8" : "2 à 4";
 
-  return `L'Obélix ${diameter}cm est le brasero plancha Atelier LBF conçu pour allier compacité et performance de cuisson. Son architecture unique — socle carré de 55 × 55 cm surmonté d'un bol de 100 cm — lui confère une stabilité exemplaire tout en libérant la vue sur le feu. La plancha en ${plancha} de ${diameter} cm et 8 mm d'épaisseur assure une montée en température rapide et une répartition homogène de la chaleur sur toute la surface.
+  return `L'Obélix ${diameter}cm est le brasero plancha Atelier LBF conçu pour allier compacité et performance de cuisson. Son architecture unique — socle carré de 55 × 55 cm surmonté d'un bol de ${diameter} cm — lui confère une stabilité exemplaire tout en libérant la vue sur le feu. La plancha en ${plancha} de ${diameter} cm et 8 mm d'épaisseur assure une montée en température rapide et une répartition homogène de la chaleur sur toute la surface.
 
 Contrairement aux braseros sur socle tubulaire, L'Obélix s'appuie sur quatre pieds en tube carré soudés à plat, qui résistent aux chocs et au poids des aliments les plus lourds. Avec ses ${weight} kg d'acier, il ne bougera pas d'un centimètre même par grand vent. Son range-bûches intégré au socle maintient votre bois de qualité à portée de main, sec et prêt à alimenter le feu.
 
@@ -62,7 +62,7 @@ function descCoffy(product: Product): string {
   const weight = product.weight ?? (diameter >= 100 ? 89 : diameter >= 80 ? 77 : 62);
   const guests = diameter >= 100 ? "10 à 12" : diameter >= 80 ? "6 à 8" : "2 à 4";
 
-  return `Le Coffy ${diameter}cm est le brasero plancha minimaliste de l'Atelier LBF. Trois pieds en acier inclinés, un bol de 100 cm, une plancha en acier carbone de ${diameter} cm et 8 mm d'épaisseur : pas d'ornement superflu, que de la fonction. Ce design tripode n'est pas qu'une question d'esthétique — il libère totalement le dessous du brasero, ce qui facilite l'entretien, améliore la ventilation du feu et donne une impression de légèreté visuelle malgré les ${weight} kg que pèse l'engin.
+  return `Le Coffy ${diameter}cm est le brasero plancha minimaliste de l'Atelier LBF. Trois pieds en acier inclinés, un bol de ${diameter} cm, une plancha en acier carbone de ${diameter} cm et 8 mm d'épaisseur : pas d'ornement superflu, que de la fonction. Ce design tripode n'est pas qu'une question d'esthétique — il libère totalement le dessous du brasero, ce qui facilite l'entretien, améliore la ventilation du feu et donne une impression de légèreté visuelle malgré les ${weight} kg que pèse l'engin.
 
 La plancha acier carbone du Coffy est la même que celle utilisée dans les cuisines professionnelles : une fois culottée après quelques cuissons, elle développe une surface naturellement antiadhésive, sans revêtement chimique. Viandes saisies, légumes rôtis, poissons entiers — la cuisson plancha au feu de bois est d'une autre dimension que l'électrique ou le gaz.
 
@@ -77,11 +77,11 @@ function descMorris(product: Product): string {
   const weight = product.weight ?? 155;
   const plancha = detectPlanchaType(product);
 
-  return `Le Morris ${diameter}cm est le brasero plancha haut de gamme de l'Atelier LBF. À ${price} €, il s'adresse aux amateurs exigeants qui refusent de choisir entre l'esthétique et la performance. Sa plancha ${plancha} de ${diameter === 80 ? "80" : "80"} cm, épaisseur 10 mm — soit 2 mm de plus que la plupart des braseros du marché — garantit une inertie thermique supérieure pour une cuisson parfaitement maîtrisée, même pour des pièces de viande épaisses.
+  return `Le Morris ${diameter}cm est le brasero plancha haut de gamme de l'Atelier LBF. À ${price} €, il s'adresse aux amateurs exigeants qui refusent de choisir entre l'esthétique et la performance. Sa plancha ${plancha} de ${diameter} cm garantit une bonne inertie thermique pour une cuisson parfaitement maîtrisée, même pour des pièces de viande épaisses.
 
 Ce qui distingue Le Morris de tous les autres braseros Atelier LBF, c'est sa conception double-zone : la plancha ${plancha} pourtour entoure une grille centrale en ${plancha} de 25 cm, permettant la cuisson à la flamme directe et à la plancha simultanément. Deux modes de cuisson en même temps, pour deux aliments différents sur le même feu. Les amateurs de cuisine au brasero comprennent immédiatement la valeur de cette configuration.
 
-Avec ses ${weight} kg, Le Morris ${diameter}cm est conçu pour rester dehors toute l'année. Son acier traité résiste aux intempéries, et la ${plancha === "inox" ? "plancha inox" : "plancha acier carbone"} ne rouille pas. ${plancha === "inox" ? "L'inox est la finition recommandée pour une utilisation intensive ou en zone côtière." : "L'acier carbone culotté est la référence des cuisiniers au brasero."}
+Avec ses ${weight} kg, Le Morris ${diameter}cm est conçu pour rester dehors toute l'année. Son acier traité résiste aux intempéries, et la ${plancha === "inox" ? "plancha inox" : "plancha acier carbone"} ${plancha === "inox" ? "résiste à la corrosion" : "doit rester légèrement huilée"}. ${plancha === "inox" ? "L'inox est la finition recommandée pour une utilisation intensive ou en zone côtière." : "L'acier carbone culotté est la référence des cuisiniers au brasero."}
 
 Capacité 10 à 12 personnes. Pièce d'exception assemblée à l'unité dans notre atelier de Moncoutant — chaque Morris est numéroté et signé. Livraison hayon obligatoire (poids ${weight} kg). Garantie 2 ans.`;
 }
@@ -91,7 +91,7 @@ function descFermier(product: Product): string {
   const price = product.price;
   const weight = product.weight ?? 93;
 
-  return `Le Fermier est le brasero plancha en acier corten de l'Atelier LBF. Unique dans la gamme, sa finition corten ne nécessite aucun entretien : l'acier développe naturellement une patine de rouille protectrice orange-brun qui s'épaissit et se stabilise avec le temps pour former un bouclier contre la corrosion. Vous n'avez rien à faire — ni peinture, ni huile, ni housse obligatoire. Le Fermier vieillit bien.
+  return `Le Fermier est le brasero plancha en acier corten de l'Atelier LBF. Sa finition corten ne nécessite aucun entretien : l'acier développe naturellement une patine de rouille protectrice orange-brun qui s'épaissit et se stabilise avec le temps pour former un bouclier contre la corrosion. Vous n'avez rien à faire — ni peinture, ni huile, ni housse obligatoire. Le Fermier vieillit bien.
 
 Sa conception double-zone — plancha inox de ${diameter} cm entourant une grille centrale inox de 25 cm — offre les mêmes avantages que Le Morris en termes de polyvalence : flamme directe d'un côté, plancha douce de l'autre, simultanément. La plancha inox est idéale pour les familles qui veulent faciliter le nettoyage et éviter le culottage de l'acier carbone.
 
@@ -126,7 +126,7 @@ function faqObelix(product: Product): Array<{ question: string; answer: string }
   return [
     {
       question: `Quelle est la différence entre L'Obélix ${diameter}cm et les autres tailles ?`,
-      answer: `L'Obélix existe en 3 tailles : 50 cm (2 à 4 personnes, 850 €), 80 cm (6 à 8 personnes, 1 400 €) et 100 cm (10 à 12 personnes, 1 850 €). La taille ${diameter} cm est la version pour ${guests} personnes. Le socle carré reste identique sur toutes les tailles — c'est le diamètre du bol et de la plancha qui change. Choisissez selon la surface de votre terrasse et le nombre de convives habituels.`,
+      answer: `L'Obélix existe en 3 tailles : 50 cm (2 à 4 personnes), 80 cm (6 à 8 personnes) et 100 cm (10 à 12 personnes). La taille ${diameter} cm est la version pour ${guests} personnes. Le socle carré reste identique sur toutes les tailles — c'est le diamètre du bol et de la plancha qui change. Choisissez selon la surface de votre terrasse et le nombre de convives habituels.`,
     },
     {
       question: `Pourquoi le socle de L'Obélix est-il carré et non rond ?`,
@@ -167,7 +167,7 @@ function faqCoffy(product: Product): Array<{ question: string; answer: string }>
   return [
     {
       question: `Quelle est la différence entre Le Coffy ${diameter}cm et L'Obélix ${diameter}cm ?`,
-      answer: `Le Coffy et L'Obélix ont la même plancha acier carbone 8 mm et le même bol de 100 cm, mais leur socle diffère fondamentalement. L'Obélix a un socle carré avec range-bûches intégré — idéal pour stocker le bois. Le Coffy a un design tripode minimaliste sans rangement — il mise sur l'élégance visuelle et la facilité de nettoyage dessous. Le Coffy est environ 100 € moins cher à diamètre équivalent. Choisissez L'Obélix si vous voulez le range-bûches intégré, Le Coffy si vous privilégiez le design épuré.`,
+      answer: `Le Coffy et L'Obélix ont la même plancha acier carbone 8 mm et le même bol de ${diameter} cm, mais leur socle diffère fondamentalement. L'Obélix a un socle carré avec range-bûches intégré — idéal pour stocker le bois. Le Coffy a un design tripode minimaliste sans rangement — il mise sur l'élégance visuelle et la facilité de nettoyage dessous. Le Coffy est moins cher à diamètre équivalent. Choisissez L'Obélix si vous voulez le range-bûches intégré, Le Coffy si vous privilégiez le design épuré.`,
     },
     {
       question: `Pourquoi Le Coffy a-t-il 3 pieds au lieu de 4 ?`,
@@ -209,15 +209,15 @@ function faqMorris(product: Product): Array<{ question: string; answer: string }
   return [
     {
       question: `Qu'est-ce qui justifie le prix du Morris ${diameter}cm par rapport aux autres braseros ?`,
-      answer: `Le Morris ${diameter}cm est à ${price} € pour plusieurs raisons concrètes : plancha ${plancha} de 10 mm d'épaisseur (contre 8 mm sur les autres modèles), conception double-zone avec grille centrale inox pour cuisson à la flamme et plancha simultanément, finitions supérieures, poids de ${product.weight ?? 155} kg qui assure une inertie thermique incomparable. C'est le brasero qui se rapproche le plus d'un équipement de restauration professionnelle pour un jardin privé.`,
+      answer: `Le Morris ${diameter}cm est à ${price} € pour plusieurs raisons concrètes : plancha ${plancha} de ${diameter} cm, socle de 155 cm de long avec rangements et planche à découper, conception double-zone avec grille centrale inox pour cuisson à la flamme et plancha simultanément, finitions supérieures, poids de ${product.weight ?? 155} kg qui assure une inertie thermique incomparable. C'est le brasero qui se rapproche le plus d'un équipement de restauration professionnelle pour un jardin privé.`,
     },
     {
       question: `Comment fonctionne la double-zone de cuisson du Morris ${diameter}cm ?`,
-      answer: `La zone plancha (${planchaLabel} de ${diameter === 80 ? 80 : diameter}cm en anneau extérieur) est chauffée par la réflexion de la chaleur du feu. La zone grille (25 cm de diamètre en position centrale) permet une cuisson directe à la flamme, idéale pour saisir à haute température. Concrètement : vous saisissez une entrecôte sur la grille 2 minutes, puis la terminez sur la plancha à feu doux. Ou vous grillez des légumes sur la plancha pendant que votre poisson est sur la grille. Deux aliments, deux textures, un seul brasero.`,
+      answer: `La zone plancha (${planchaLabel} de ${diameter} cm en anneau extérieur) est chauffée par la réflexion de la chaleur du feu. La zone grille (25 cm de diamètre en position centrale) permet une cuisson directe à la flamme, idéale pour saisir à haute température. Concrètement : vous saisissez une entrecôte sur la grille 2 minutes, puis la terminez sur la plancha à feu doux. Ou vous grillez des légumes sur la plancha pendant que votre poisson est sur la grille. Deux aliments, deux textures, un seul brasero.`,
     },
     {
       question: `La plancha du Morris ${diameter}cm est-elle en inox ou en acier carbone ?`,
-      answer: `La plancha du Morris est en ${plancha}. ${plancha === "inox" ? "L'inox présente plusieurs avantages sur l'acier carbone pour un usage intensif : résistance à la corrosion supérieure (idéal en région côtière ou pour les braseros stockés à l'extérieur en permanence), entretien simplifié (nettoyage à l'eau chaude sans culottage), et brillance conservée dans le temps. En contrepartie, l'inox diffuse la chaleur légèrement moins uniformément que l'acier carbone — ce qui est compensé par les 10 mm d'épaisseur du Morris." : "L'acier carbone 10 mm du Morris est la référence absolue pour la cuisson plancha : inertie thermique maximale, montée en température rapide, et une fois culottée, la surface est naturellement antiadhésive. C'est la même technologie que les planchas des grandes tables."}`,
+      answer: `La plancha du Morris est en ${plancha}. ${plancha === "inox" ? "L'inox présente plusieurs avantages sur l'acier carbone pour un usage intensif : résistance à la corrosion supérieure (idéal en région côtière ou pour les braseros stockés à l'extérieur en permanence), entretien simplifié (nettoyage à l'eau chaude sans culottage), et brillance conservée dans le temps. En contrepartie, l'inox diffuse la chaleur légèrement moins uniformément que l'acier carbone." : "L'acier carbone du Morris est la référence absolue pour la cuisson plancha : inertie thermique maximale, montée en température rapide, et une fois culottée, la surface est naturellement antiadhésive. C'est la même technologie que les planchas des grandes tables."}`,
     },
     {
       question: `Le Morris ${diameter}cm peut-il rester dehors toute l'année ?`,
@@ -225,7 +225,7 @@ function faqMorris(product: Product): Array<{ question: string; answer: string }
     },
     {
       question: `Quelle surface de terrasse faut-il pour Le Morris ${diameter}cm ?`,
-      answer: `Le Morris ${diameter}cm occupe environ ${diameter} cm de diamètre + ses 4 pieds qui débordent légèrement. Prévoyez une zone dégagée d'au moins 150 × 150 cm autour du brasero pour circuler et servir en sécurité. Une terrasse de 20 m² minimum est recommandée. Le Morris est un investissement de jardin ou de terrasse, pas un objet de balcon.`,
+      answer: `Le Morris ${diameter}cm a un socle de 155 cm de long. Prévoyez une zone dégagée d'au moins 150 × 150 cm autour du brasero pour circuler et servir en sécurité. Une terrasse de 20 m² minimum est recommandée. Le Morris est un investissement de jardin ou de terrasse, pas un objet de balcon.`,
     },
     {
       question: `Le Morris ${diameter}cm est-il livré monté ?`,
@@ -253,7 +253,7 @@ function faqFermier(product: Product): Array<{ question: string; answer: string 
     },
     {
       question: `En quoi Le Fermier est-il différent des autres braseros Atelier LBF ?`,
-      answer: `Le Fermier est le seul brasero corten de la gamme Atelier LBF — c'est la principale différence. Les autres modèles (L'Obélix, Le Coffy) sont en acier peint. Le Fermier partage avec Le Morris sa conception double-zone (plancha inox entourant une grille centrale inox), ce qui en fait un choix privilégié pour les cuissons mixtes. À ${price} €, c'est aussi le seul modèle qui combine corten + inox dans la gamme.`,
+      answer: `Le Fermier associe une plancha inox de ${diameter} cm et une grille centrale inox de 25 cm, sur un socle corten de 55 × 55 cm avec range-bûches. Vous cuisez à la flamme et à la plancha en même temps. Il est prévu pour 6 à 8 personnes.`,
     },
     {
       question: `Faut-il protéger Le Fermier en hiver ?`,
@@ -357,7 +357,7 @@ function faqAccessoire(product: Product): Array<{ question: string; answer: stri
 
   if (nameLower.includes("pique")) {
     return [
-      { question: `La pique ${name} est-elle compatible avec tous les braseros ?`, answer: `Oui, la pique ${name} est compatible avec l'ensemble de la gamme Atelier LBF. Sa longueur permet de manipuler les braises dans un bol de 100 cm de diamètre en maintenant vos mains à distance des flammes.` },
+      { question: `La pique ${name} est-elle compatible avec tous les braseros ?`, answer: `Oui, la pique ${name} est compatible avec l'ensemble de la gamme Atelier LBF. Sa longueur permet de manipuler les braises dans le bol en maintenant vos mains à distance des flammes.` },
       { question: `Comment utiliser la pique ${name} pour le feu ?`, answer: `Utilisez la pique pour repositionner les bûches, écarter les braises, créer des zones de chaleur différente ou retourner un aliment directement sur la grille. Le bout pointu permet aussi d'accrocher une bûche pour l'orienter sans la toucher.` },
       { question: `La pique ${name} rouille-t-elle avec l'utilisation ?`, answer: `Une légère rouille superficielle peut apparaître si vous laissez la pique mouillée après utilisation. Séchez-la après chaque usage et appliquez un film d'huile sur l'acier. La rouille superficielle ne compromet pas la solidité — elle s'enlève facilement avec de la laine de verre.` },
     ];
@@ -374,7 +374,7 @@ function faqAccessoire(product: Product): Array<{ question: string; answer: stri
   if (nameLower.includes("kit") || nameLower.includes("ustensile")) {
     return [
       { question: `Quels ustensiles sont inclus dans le kit ?`, answer: `Le kit ${name} comprend les ustensiles essentiels pour la cuisson au brasero : spatule, pique à braises et accessoires de cuisson. Consultez la fiche produit pour la liste complète. Chaque pièce est fabriquée en acier inoxydable ou acier traité pour résister aux températures extrêmes.` },
-      { question: `Le kit ${name} est-il compatible avec tous les braseros Atelier LBF ?`, answer: `Oui, le kit est conçu pour la gamme complète Atelier LBF (L'Obélix, Le Coffy, Le Morris, Le Fermier) en 50, 80 et 100 cm. Les longueurs des ustensiles sont calculées pour les bols de 100 cm de diamètre.` },
+      { question: `Le kit ${name} est-il compatible avec tous les braseros Atelier LBF ?`, answer: `Oui, le kit est conçu pour la gamme complète Atelier LBF (L'Obélix, Le Coffy, Le Morris, Le Fermier) en 50, 80 et 100 cm. Les longueurs des ustensiles sont calculées pour les bols de 50 à 100 cm de diamètre.` },
       { question: `Comment entretenir les ustensiles du kit ${name} ?`, answer: `Lavez à l'eau chaude après chaque utilisation, séchez immédiatement. Appliquez un film d'huile alimentaire sur les lames et embouts en acier si vous ne les utilisez pas pendant plusieurs semaines. Stockez dans un endroit sec, idéalement dans la pochette ou le support inclus.` },
     ];
   }
@@ -456,7 +456,6 @@ function keywordsMorris(product: Product): string[] {
     `brasero plancha grille simultané`,
     `brasero professionnel jardin`,
     `brasero luxe made in France`,
-    `brasero plancha ${plancha} 10mm`,
     `brasero cuisson mixte ${diameter}cm`,
     `Atelier LBF Le Morris`,
     diameter === 80 ? "brasero Morris 80cm" : "brasero Morris 100cm",
@@ -651,7 +650,7 @@ export function generateProductMetaDescription(product: Product): string {
         desc = `Brasero Le Coffy${diameter} : design tripode minimaliste, plancha ${plancha} 8mm. ${guests} pers. Made in France. ${price}€ livré monté.`;
         break;
       case "morris":
-        desc = `Brasero Le Morris${diameter} : double zone cuisson (plancha + grille simultané), plancha ${plancha} 10mm. ${guests} pers. Atelier LBF. ${price}€.`;
+        desc = `Brasero Le Morris${diameter} : double zone cuisson (plancha + grille simultané), plancha ${plancha}. 10 à 12 pers. Atelier LBF. ${price}€.`;
         break;
       case "fermier":
         desc = `Brasero plancha en acier corten fabriqué en France. Plancha inox 80 cm, grille centrale, range-bûches intégré, pour 6 à 8 convives. ${price} €.`;
