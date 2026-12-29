@@ -286,7 +286,7 @@ export function BlogSidebar({ relatedPosts, recommendedProduct, ctaText }: Props
             <li className="flex gap-3">
               <Award size={16} className="text-[#8b2d2d] flex-shrink-0 mt-0.5" />
               <div>
-                <p className="text-sm font-semibold text-slate-900 leading-tight">Acier 3 mm minimum</p>
+                <p className="text-sm font-semibold text-slate-900 leading-tight">Acier 2 mm minimum</p>
                 <p className="text-xs text-slate-600 leading-relaxed mt-0.5">Conçu pour durer 20 ans et plus</p>
               </div>
             </li>

@@ -100,7 +100,7 @@ export const FAQ_ENTRIES: FaqEntry[] = [
   {
     keywords: ['acier', 'matière', 'matériau', 'épaisseur', 'qualité', 'résistance', 'solide'],
     question: 'Quel acier utilisez-vous ?',
-    answer: 'Nous utilisons de l\'**acier de forte épaisseur** (3 à 10mm selon les modèles) pour garantir une durabilité exceptionnelle :\n\n• **Acier peint** haute température (Obélix, Coffy, Morris)\n• **Acier corten** auto-patiné (Fermier, Fendeur)\n• **Plancha inox 10mm** sur le Morris pour une cuisson premium\n\nCes épaisseurs sont bien supérieures aux braseros industriels classiques.',
+    answer: 'Nous utilisons de l\'**acier de forte épaisseur** (2 à 10mm selon les modèles) pour garantir une durabilité exceptionnelle :\n\n• **Acier peint** haute température (Obélix, Coffy, Morris)\n• **Acier corten** auto-patiné (Fermier, Fendeur)\n• **Plancha inox 10mm** sur le Morris pour une cuisson premium\n\nCes épaisseurs sont bien supérieures aux braseros industriels classiques.',
     category: 'fabrication',
   },
 
@@ -108,19 +108,19 @@ export const FAQ_ENTRIES: FaqEntry[] = [
   {
     keywords: ['quel brasero', 'choisir', 'conseil', 'recommand', 'lequel', 'différence', 'comparaison', 'comparer', 'aide', 'besoin'],
     question: 'Quel brasero choisir ?',
-    answer: 'Voici un guide rapide selon vos besoins :\n\n🔥 **L\'Obélix** — Le plus pratique, avec son socle carré range-bûches intégré. Idéal si vous voulez un brasero fonctionnel. À partir de 850€.\n\n🔥 **Le Coffy** — Le plus design, avec son tripode élégant. Parfait pour une terrasse moderne. À partir de 850€.\n\n🔥 **Le Morris** — Le premium, avec sa plancha inox 10mm double zone de cuisson. Pour les passionnés de cuisine au feu. À partir de 3200€.\n\n🔥 **Le Fermier** — L\'authentique en corten, sans entretien. Patine naturelle unique. 1550€.\n\nVous pouvez me dire combien de personnes vous recevez habituellement et votre budget, je vous orienterai !',
+    answer: 'Voici un guide rapide selon vos besoins :\n\n🔥 **L\'Obélix** — Le plus pratique, avec son socle carré range-bûches intégré. Idéal si vous voulez un brasero fonctionnel. À partir de 720€.\n\n🔥 **Le Coffy** — Le plus design, avec son tripode élégant. Parfait pour une terrasse moderne. À partir de 500€.\n\n🔥 **Le Morris** — Le premium, avec plancha et grille, en acier ou en inox. Pour les passionnés de cuisine au feu. À partir de 2 499,99€.\n\n🔥 **Le Fermier** — L\'authentique en corten, sans entretien. Patine naturelle unique. 1 350€.\n\nVous pouvez me dire combien de personnes vous recevez habituellement et votre budget, je vous orienterai !',
     category: 'choix',
   },
   {
     keywords: ['taille', 'diamètre', '50', '80', '100', 'petit', 'grand', 'combien de personnes', 'convive', 'invité'],
     question: 'Quelle taille choisir ?',
-    answer: 'Le choix du diamètre dépend du nombre de convives :\n\n• **50 cm** — Idéal pour **2 à 4 personnes**, terrasse ou balcon\n• **80 cm** — Parfait pour **6 à 8 personnes**, le plus polyvalent\n• **100 cm** — Pour **10 à 15 personnes**, grandes tablées et événements\n\nLe 80 cm est notre **best-seller**, c\'est le meilleur compromis taille/prix.',
+    answer: 'Le choix du diamètre dépend du nombre de convives :\n\n• **50 cm** — Idéal pour **2 à 4 personnes**, terrasse ou balcon\n• **80 cm** — Parfait pour **6 à 8 personnes**, le plus polyvalent\n• **100 cm** — Pour **10 à 12 personnes**, grandes tablées et événements\n\nLe 80 cm est notre **best-seller**, c\'est le meilleur compromis taille/prix.',
     category: 'choix',
   },
   {
     keywords: ['budget', 'prix', 'combien', 'cher', 'coût', 'tarif', 'moins cher', 'pas cher', 'entrée de gamme'],
     question: 'Quels sont vos prix ?',
-    answer: 'Nos prix de départ selon le modèle et la taille :\n\n• **Le Coffy** : 500€ (50cm) · 750€ (80cm) · 1 200€ (100cm)\n• **L\'Obélix** : 849,98€ (50cm) · 1 250€ (80cm) · 1 850€ (100cm)\n• **Le Morris** : 2 499,99€ (80cm) · 3 000€ (100cm)\n• **Le Fermier** : 1 350€ (80cm)\n• **Range-bûches corten** : 250€\n• **Fendeur à bûches** : 80€\n\nLe prix final dépend de la finition et de la plancha choisies sur la fiche produit. **Livraison offerte dès 500 €** en France métropolitaine, et paiement possible **en 3 fois sans frais avec Klarna**. TVA non applicable (art. 293 B du CGI).',
+    answer: 'Nos prix de départ selon le modèle et la taille :\n\n• **Le Coffy** : 500€ (50cm) · 750€ (80cm) · 1 200€ (100cm)\n• **L\'Obélix** : 720€ (50cm) · 1 250€ (80cm) · 1 850€ (100cm)\n• **Le Morris** : 2 499,99€ (80cm) · 3 000€ (100cm)\n• **Le Fermier** : 1 350€ (80cm)\n• **Range-bûches corten** : 250€\n• **Fendeur à bûches** : 80€\n\nLe prix final dépend de la finition et de la plancha choisies sur la fiche produit. **Livraison offerte dès 500 €** en France métropolitaine, et paiement possible **en 3 fois sans frais avec Klarna**. TVA non applicable (art. 293 B du CGI).',
     category: 'choix',
   },
 

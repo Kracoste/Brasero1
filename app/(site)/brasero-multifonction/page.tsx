@@ -325,7 +325,7 @@ export default async function BraseroMultifonctionPage() {
                 </tr>
                 <tr className="border-b border-slate-100">
                   <td className="p-4 font-medium text-slate-900">Durée de vie</td>
-                  <td className="p-4 font-medium text-[#0f172a]">20+ ans (acier 3 mm)</td>
+                  <td className="p-4 font-medium text-[#0f172a]">20+ ans (acier 2 mm minimum)</td>
                   <td className="p-4">2-5 ans par appareil</td>
                 </tr>
                 <tr className="border-b border-slate-100 bg-slate-50">

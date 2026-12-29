@@ -188,7 +188,7 @@ export default async function GarantiePage() {
               Durée de garantie selon les modèles
             </h2>
             <p className="mt-4 text-lg text-slate-600">
-              Tous nos braseros bénéficient d&apos;au moins 2 ans de garantie
+              Tous nos braseros sont garantis 2 ans
             </p>
           </div>
 

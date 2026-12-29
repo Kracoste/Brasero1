@@ -56,7 +56,7 @@ export default async function FabricationPage() {
     {
       number: "01",
       title: "Sélection des matériaux",
-      description: "Nous choisissons uniquement de l'acier de première qualité : acier corten 3mm pour la patine naturelle ou acier noir 2mm pour les finitions peintes. Chaque plaque est inspectée à réception."
+      description: "Nous choisissons uniquement de l'acier de première qualité : acier corten pour la patine naturelle ou acier noir pour les finitions peintes, en 2 mm minimum. Chaque plaque est inspectée à réception."
     },
     {
       number: "02",
@@ -83,7 +83,7 @@ export default async function FabricationPage() {
   const materials = [
     {
       icon: Flame,
-      title: "Acier corten 3mm",
+      title: "Acier corten, 2 mm minimum",
       description: "L'acier corten développe naturellement une patine rouille protectrice. Résistant aux intempéries, il ne nécessite aucun entretien et embellit avec le temps."
     },
     {

@@ -195,7 +195,7 @@ function faqCoffy(product: Product): Array<{ question: string; answer: string }>
     },
     {
       question: `Quelle est la durée de vie d'un Coffy ${diameter}cm ?`,
-      answer: `Un brasero Atelier LBF bien entretenu dure 15 à 20 ans minimum. L'acier épais (bol en 3 mm, plancha en 8 mm) ne se déforme pas et ne se perce pas avec un usage normal. Les seuls points d'attention sont la plancha (huiler après chaque utilisation pour maintenir le culottage) et la finition peinte du socle (retoucher avec de la peinture haute température si une égratignure apparaît). La structure soudée est garantie 2 ans mais conçue pour durer bien au-delà.`,
+      answer: `Un brasero Atelier LBF bien entretenu dure 15 à 20 ans minimum. L'acier épais (2 mm minimum, plancha en 8 mm) ne se déforme pas et ne se perce pas avec un usage normal. Les seuls points d'attention sont la plancha (huiler après chaque utilisation pour maintenir le culottage) et la finition peinte du socle (retoucher avec de la peinture haute température si une égratignure apparaît). La structure soudée est garantie 2 ans mais conçue pour durer bien au-delà.`,
     },
   ];
 }

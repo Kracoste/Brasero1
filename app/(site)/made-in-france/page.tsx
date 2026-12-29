@@ -28,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return {
     title: `Brasero Made in France | Fabrication artisanale Deux-Sèvres | ${settings.storeName}`,
-    description: `Braseros 100% manufacturés en France à Moncoutant (79). Acier 3 mm, soudure artisanale, garantie 2 ans. Pourquoi la manufacture française change tout.`,
+    description: `Braseros 100% manufacturés en France à Moncoutant (79). Acier 2 mm minimum, soudure artisanale, garantie 2 ans. Pourquoi la manufacture française change tout.`,
     keywords: [
       "brasero made in France",
       "brasero manufacturé en France",
@@ -41,7 +41,7 @@ export async function generateMetadata(): Promise<Metadata> {
     ],
     openGraph: {
       title: `Brasero Made in France — Fabrication artisanale | ${settings.storeName}`,
-      description: `Chaque brasero est fabriqué à la main dans notre atelier des Deux-Sèvres. Acier 3 mm, soudure artisanale, garanti 2 ans.`,
+      description: `Chaque brasero est fabriqué à la main dans notre atelier des Deux-Sèvres. Acier 2 mm minimum, soudure artisanale, garanti 2 ans.`,
       type: "website",
       locale: "fr_FR",
       images: [{
@@ -76,11 +76,11 @@ export default async function MadeInFrancePage() {
     },
     {
       question: "Quelle est l'origine de l'acier utilisé ?",
-      answer: "Nous utilisons exclusivement de l'acier européen (France, Allemagne, Belgique). L'acier corten est un alliage spécifique contenant cuivre, chrome et nickel, sélectionné pour sa résistance aux intempéries. L'épaisseur de nos socles est de 3 mm, et nos planchas de 8 à 10 mm."
+      answer: "Nous utilisons exclusivement de l'acier européen (France, Allemagne, Belgique). L'acier corten est un alliage spécifique contenant cuivre, chrome et nickel, sélectionné pour sa résistance aux intempéries. L'épaisseur de nos socles est de 2 mm minimum, et nos planchas de 8 à 10 mm."
     },
     {
       question: "Pourquoi un brasero artisanal coûte-t-il plus cher qu'un brasero importé ?",
-      answer: "Un brasero importé utilise de l'acier de 1 à 1,5 mm qui se déforme après quelques chauffes. Nos braseros utilisent de l'acier de 3 mm (socle) et 8-10 mm (plancha), avec des soudures manuelles à pénétration complète. Le résultat dure 20+ ans au lieu de 2-3 saisons. Sur la durée, le coût annuel est inférieur."
+      answer: "Un brasero importé utilise de l'acier de 1 à 1,5 mm qui se déforme après quelques chauffes. Nos braseros utilisent de l'acier de 2 mm minimum (socle) et 8-10 mm (plancha), avec des soudures manuelles à pénétration complète. Le résultat dure 20+ ans au lieu de 2-3 saisons. Sur la durée, le coût annuel est inférieur."
     },
     {
       question: "Peut-on visiter l'atelier ?",
@@ -201,7 +201,7 @@ export default async function MadeInFrancePage() {
               {
                 step: "1",
                 title: "Sélection de l'acier",
-                description: "Nous sélectionnons des tôles d'acier de 3 mm d'épaisseur pour les socles et de 8 à 10 mm pour les planchas. Acier corten (autopatinable, résistant aux intempéries) ou acier standard pour la finition peinte. Origine européenne exclusivement."
+                description: "Nous sélectionnons des tôles d'acier de 2 mm d'épaisseur minimum pour les socles et de 8 à 10 mm pour les planchas. Acier corten (autopatinable, résistant aux intempéries) ou acier standard pour la finition peinte. Origine européenne exclusivement."
               },
               {
                 step: "2",
@@ -268,7 +268,7 @@ export default async function MadeInFrancePage() {
               <tbody className="text-sm text-slate-600">
                 <tr className="border-b border-slate-100">
                   <td className="p-4 font-medium text-slate-900">Épaisseur socle</td>
-                  <td className="p-4 font-medium text-[#0f172a]">3 mm</td>
+                  <td className="p-4 font-medium text-[#0f172a]">2 mm minimum</td>
                   <td className="p-4">1 — 1,5 mm</td>
                 </tr>
                 <tr className="border-b border-slate-100 bg-slate-50">
@@ -288,7 +288,7 @@ export default async function MadeInFrancePage() {
                 </tr>
                 <tr className="border-b border-slate-100">
                   <td className="p-4 font-medium text-slate-900">Déformation</td>
-                  <td className="p-4">Aucune (acier 3 mm)</td>
+                  <td className="p-4">Très limitée</td>
                   <td className="p-4">Se voile après quelques chauffes</td>
                 </tr>
                 <tr className="border-b border-slate-100 bg-slate-50">
@@ -356,7 +356,7 @@ export default async function MadeInFrancePage() {
                   <div className="text-slate-600">Fabrication française</div>
                 </div>
                 <div>
-                  <div className="text-3xl font-bold text-[#475569]">3 mm</div>
+                  <div className="text-3xl font-bold text-[#475569]">2 mm min.</div>
                   <div className="text-slate-600">Épaisseur d&apos;acier minimum</div>
                 </div>
                 <div>
@@ -395,7 +395,7 @@ export default async function MadeInFrancePage() {
               <ShieldCheck className="w-8 h-8 text-[#475569] mb-4" />
               <h3 className="text-xl font-semibold text-slate-900 mb-3">Un brasero qui dure 20 ans</h3>
               <p className="text-slate-600 leading-relaxed">
-                Un brasero artisanal de 3 mm d&apos;acier remplace 5 à 10 braseros jetables sur sa durée de vie. Moins de déchets, moins de production, moins de transport. La durabilité est la meilleure forme d&apos;écologie.
+                Un brasero artisanal en acier épais remplace 5 à 10 braseros jetables sur sa durée de vie. Moins de déchets, moins de production, moins de transport. La durabilité est la meilleure forme d&apos;écologie.
               </p>
             </div>
             <div className="bg-[#f1f5f9] p-6 sm:p-8 border border-slate-200">
